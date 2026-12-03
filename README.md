@@ -74,27 +74,7 @@ npm test -- --config baseUrl=http://localhost:3000
 
 The collection contains older, diagnostic, and defect-detection specs. Its results must be assessed separately from the focused module run.
 
-### Role and Profile Module
 
-Generate a report for this module only:
-
-```sh
-npm run test:profile:report
-```
-
-| Test case | Field | Invalid input |
-| --- | --- | --- |
-| TC-M4-001 | Occupation | `123@!#` |
-| TC-M4-002 | Company | `123@!#` |
-| TC-M4-003 | Experience | `-5` |
-| TC-M4-004 | Salary | `Five Thousand` |
-| TC-M4-005 | Bio | `!@#$%^` |
-
-Each case has one valid and one invalid scenario. The latest captured module run contains **10 scenarios: 5 passed, 5 failed, and none skipped**. This is a recorded result, not a whole-system pass rate or a guarantee for future runs.
-
-Negative cases expect rejection. Because profile validation is intentionally absent in the current application, they fail when registration displays success. Both registration endpoints are mocked in this suite, so tests do not create database records or prove SQLite persistence. Valid cases also verify retention after navigation, submitted values, and the occupation review summary.
-
-The browser's salary number input can discard letters, leaving an empty value. The salary test expects validation feedback after that attempt; whether salary is mandatory must be defined in the acceptance criteria.
 
 ## Reports
 
@@ -148,23 +128,4 @@ Local runs do not automatically update Cypress Cloud. Keep Record Keys private a
 
 Start the portal with the root `server.js`. `app.js` and `cypress/e2e/server.js` contain earlier implementations and are not the current application entry point.
 
-## Current Limitations
-
-This academic demo stores passwords in plaintext, relies on browser-based login checks, and has employee API endpoints without server-side authentication. Some employee values are interpolated into HTML. The 2FA checkbox records a preference rather than implementing two-factor authentication. The current version is unsuitable for real employee information or production deployment.
-
-During Cypress execution, the submission handler issues an additional request to `/api/v1/register`. Tests using a real backend must account for this to avoid duplicate records.
-
-## Project Team
-
-- Farah Wahida Binti Ahmad Faizu
-- Nurul Syazwani Binti Zaini
-- Nursyasya Aina Binti Anuar
-- Uswatul Hasanah Binti Mathali
-
-## Reporting Issues
-
-Include the module, test case ID, reproduction steps, expected and actual results, environment, and screenshot or log. State whether API responses were mocked or came from the real backend.
-
-## Acknowledgement
-
-The organization of this README was inspired by [EverShop's README](https://github.com/evershopcommerce/evershop). NexCorp HR Portal is a separate academic project.
+m/evershopcommerce/evershop). NexCorp HR Portal is a separate academic project.
