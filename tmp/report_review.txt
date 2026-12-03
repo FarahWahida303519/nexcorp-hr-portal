@@ -1,0 +1,489 @@
+PARA: 
+PARA: STTPK2023
+PARA: SOFTWARE TESTING
+PARA: SESSION I 2026/2027 
+PARA: PROPOSAL :
+PARA: NEXCORP HR EMPLOYEE REGISTRATION AND MANAGEMENT PORTAL
+PARA: 
+PARA: PREPARED FOR:
+PARA:           PROF. MADYA DR HASLINA BINTI MOHD       
+PARA:         PREPARED BY:
+PARA: 
+PARA: 	Contents	
+PARA: 
+PARA: 1  Introduction
+PARA: 1.1  System Overview
+PARA: 	
+PARA: The system being tested is  NexCorp HR Employee Registration And Management Portal which it is a web-based Human Resources (HR) information system that are developed to digitize and automate the employee registration and onboarding process within NexCorp Corporation. The system is designed to replace a manual and paper-based employee registration workflow with a centralized digital platform that allows HR personnel to register, manage and monitor employee information efficiently.
+PARA: This web based system uses HTML, CSS and JavaScript as frontend, a Node.js and Express.js as backend and a SQLite relational database for persistent employee data storage. The system is accessed through a standard web browser and operates in a local development environment. 
+PARA: The system provides an integrated employee management process beginning with HR staff authentication, followed by employee information entry through a structured five-step registration form, data submission to the backend, persistent database storage and employee record management through the Employee Directory. It also provides an HR dashboard that presents an overview of employee registration statistics and recent registrations.
+PARA: 
+PARA: 
+PARA: 
+PARA: 1.2  Purpose of the System 
+PARA: The primary purpose of the NexCorp HR Employee Registration And Management Portal is to provide Human Resources (HR) staff with a standardized, validated and efficient digital platform to:
+PARA: Register new employees through a structured 5-step online form that captures more than 20 data fields including personal information, security credentials, residential address, employment profile and terms acceptance.
+PARA: Authenticate HR personnel through a secure login system that verifies corporate email and password credentials before granting access to sensitive employee data.
+PARA: Store employee records persistently in a SQLite database by assigning each employee a unique system-generated ID.
+PARA: Display and manage employee records through a searchable and filterable Employee Directory, where HR staff can view employee records.
+PARA: Provide a real-time HR dashboard on the Home page showing live statistics including total registered employees, active count, inactive counts and recent registrations.
+PARA: 
+PARA: 
+PARA: 1.3  System Users
+PARA: The primary and only direct user of the NexCorp HR Employee Registration And Management Portal is the HR Staff. HR staff are responsible for registering new employees, entering and reviewing employee information, managing employee records and monitoring employee registration information through the system.  
+PARA: 
+PARA: 1.4  Major Functions of the System 
+PARA: The NexCorp HR Employee Registration And Management Portal mainly supports the employee registration process carried out by HR staff. The major functions currently provided by the system include access control, multi-step employee registration, form navigation, input validation, employee information review and employee data submission.
+PARA: The main function of the system is employee registration. HR staff enter information about a newly hired employee through a structured five-step online form. The five registration steps are:
+PARA: Personal Information
+PARA: Account Credentials
+PARA: Address Details
+PARA: Employment and Professional Profile
+PARA: Review and Submit
+PARA: The registration form captures more than 20 data fields related to the employee. Before the registration can be submitted, the system checks whether important required information has been entered correctly. The first name and last name must not be empty. The email address must contain an @ symbol, while the password and confirmation password must match and must not be empty. The Terms and Conditions must also be accepted.
+PARA: If validation fails, the registration process is stopped and an error message is displayed. The system then redirects the HR staff member to the registration step containing the incorrect or missing information. For example, errors involving the employee's name or email redirect the user to the Personal Information step, while password errors redirect the user to the Account Credentials step.
+PARA: After all required validation rules are satisfied, the system creates a JSON object containing the employee information and sends it to the backend through a POST request to the /api/register endpoint.
+PARA: If the registration is successfully processed, the system displays a success message together with the user ID returned by the backend. If an error occurs during submission, the system displays an appropriate failure message.Overall, the system supports HR staff by providing a more structured, validated and organized approach to entering, reviewing and submitting new employee information.
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 1.5  Testing Context 
+PARA: The NexCorp HR Employee Registration And Management Portal will be tested to ensure that the system functions correctly, reliably and according to its intended requirements before it is considered ready for use. Testing will focus on the main functions used by HR Staff, including HR authentication, the five-step employee registration form, input validation, employee data submission, database storage, Employee Directory, employee searching and viewing, HR Dashboard statistics, and employee offboarding. 
+PARA: 
+PARA: Both valid and invalid input scenarios will be tested to identify functional errors, validation problems and unexpected system behaviour. The testing will be conducted in a local development environment using Google Chrome, with the frontend developed using HTML, CSS and JavaScript, the backend using Node.js and Express.js, and SQLite used for persistent data storage. Cypress will be used as the main automated testing tool to perform End-to-End (E2E) testing by simulating actual HR Staff interactions with the system. 
+PARA: 
+PARA: The testing will also include positive and negative test scenarios to verify that the system produces the expected results when users provide correct or incorrect information. The testing process aims to identify defects and ensure that the system's critical HR functions operate correctly and consistently. 
+PARA: 
+PARA: 2  Problem Statement
+PARA: 
+PARA: The employee registration and information management process can become difficult for HR Staff when employee information is handled through manual or unstructured procedures. HR Staff are required to collect and record a large amount of information from newly hired employees, including personal, contact, address and employment details. Without a centralized system, managing these records can become time-consuming and difficult to organize, particularly when the number of employees increases.
+PARA: One of the main problems is when there is a risk of incomplete or inaccurate employee information during the registration process. HR Staff need to enter multiple types of employee information and manual data entry can result in missing fields, incorrect information, or inconsistent records. These errors can affect the quality and reliability of employee records and may require HR Staff to spend additional time checking and correcting the information.
+PARA: Another problem is the difficulty of retrieving and managing employee records. When employee information is not organized in a centralized platform, HR Staff may require more time to locate specific employee information when it is needed. This can reduce the efficiency of HR administrative activities and make employee record management more difficult.
+PARA: The lack of an integrated system can also make it difficult for HR Staff to monitor employee registration activities and employee records efficiently. HR Staff may not have a convenient overview of the total number of employees, employee status, and recent registrations. This limits the ability to monitor employee information through a single platform.
+PARA: These problems primarily affect HR Staff, who are responsible for registering, maintaining, retrieving, and managing employee information. The consequences include increased administrative workload, inefficient employee record retrieval, a higher risk of inaccurate or incomplete information, and difficulties in monitoring employee records. Therefore, a centralized HR Employee Registration And Management Portal is required to provide HR Staff with a more organized and efficient way to register and manage employee information.
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 3  Objective 
+PARA: 
+PARA: 3.1  Main Objective 
+PARA: 
+PARA: The main objective of this project is to design and implement a thorough automated End-to-End (E2E) test suite using Cypress v16.1.0 for the NexCorp HR Employee Registration And Management Portal. The testing aims is to systematically detect and to record existing defects in input validation, authentication and session management, and network error handling, while verifying through measurable automated test assertions that the system's five-step employee registration process, login module, and API submission process operate correctly and reliably according to the portal's functional specifications. 
+PARA: 
+PARA: 
+PARA: 3.2  Specific Objectives 
+PARA: 
+PARA: i.  To verify the input validation of the NexCorp HR Employee Registration Form by developing and executing Cypress automated test cases.
+PARA: 
+PARA: ii. To validate the authentication and access control of the NexCorp HR Portal for ensuring that unauthorized access is denied and authorized HR Staff can access protected pages successfully. 
+PARA: 
+PARA: iii. To evaluate the network error handling of the NexCorp HR Portal by executing a Cypress automated test case that simulates a network failure during employee form submission and verifies that the system displays the appropriate submission failure message and visual error indication. 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4  Test Plan
+PARA: 
+PARA: 4.1 Test Plan Identifier
+PARA: 
+PARA: The unique identifier for this test plan is NEXCORP-TP-001. It identifies the system-level End-to-End test plan for the NexCorp HR Employee Registration And Management Portal. 
+PARA: 
+PARA: 
+PARA: 4.2 Introduction
+PARA: 	
+PARA: 4.2.1 Purpose
+PARA: 
+PARA: The purpose of this test plan is to define the scope, objectives, approach, resources, environment, criteria and schedule for testing the NexCorp HR Employee Registration And Management Portal. The plan provides a systematic basis for verifying that the portal's critical user-facing workflows and API interactions behave according to the stated functional requirements.
+PARA: 
+PARA: 4.2.2 Testing Objectives
+PARA: 
+PARA: To verify the functionality of the five-step employee registration process and its input validation. 
+PARA: To verify the authentication and access control of the NexCorp HR Portal. 
+PARA: To evaluate the system's handling of network and API errors during employee registration. 
+PARA: 4.2.3 Scope
+PARA: The scope of this testing effort includes testing the main functions of the NexCorp HR Portal, including login, HR Staff registration, the five-step employee registration process, Employee Directory, and HR Dashboard. The testing covers both positive and negative scenarios, including input validation, authentication and access control, employee data submission, and network or API failure handling. It also covers the interaction between the web portal, REST API, and SQLite database to verify that employee information is submitted and stored correctly. Non-functional testing, such as performance, load, and security testing, is excluded from the scope.
+PARA: 
+PARA: 
+PARA: 4.2.4 Release and Testing Context
+PARA: The system is at its initial academic release stage (v1.0.0) and has not previously undergone formal quality assurance. Testing is conducted in a local development environment using Cypress v16.1.0. The proposal identifies missing input validation, an authentication session-storage mismatch, absent network submission feedback and the absence of an automated test suite as key testing concerns.
+PARA: 
+PARA: 4.3 Test Items
+PARA: The following modules/components are within the system-level test scope:
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.4  Features to be Tested	
+PARA: Features are selected from the user's viewpoint and prioritized according to business impact and the defects identified in the system proposal.
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.5 Features Not to be Tested 
+PARA: 	
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.6 Testing Approach
+PARA: 4.6.1 Overall Strategy
+PARA: 
+PARA: The project will use automated system-level End-to-End (E2E) testing using Cypress The automated tests will simulate actual HR Staff interactions with the NexCorp HR Portal, including login, employee registration, form validation, navigation and submission. Cypress is selected because it can automate browser interactions, verify expected results and simulate network failure conditions. Automated testing also allows the same test cases to be repeated during regression testing after system changes. 
+PARA: 
+PARA: 
+PARA: 4.6.2 Testing Levels and Types
+PARA: 	
+PARA: 
+PARA: 
+PARA: Test Design Techniques
+PARA: 		
+PARA: Equivalence Partitioning – Used to divide input data into valid and invalid groups, such as valid/invalid names, emails and passwords. This reduces unnecessary test cases while still testing important input categories.
+PARA: 
+PARA: Boundary Value Analysis – Used to test minimum, maximum and edge values for fields with numeric or length limits, where applicable.
+PARA: 
+PARA: Negative Testing – Used to test incorrect credentials, invalid input, incomplete forms and submission failures to ensure the system handles errors correctly.
+PARA: 
+PARA: State and Navigation Testing – Used to verify login status, protected-page access and movement through the five employee registration steps.
+PARA: 
+PARA: Decision-Based Testing – Used for conditions where the result depends on a decision, such as Terms and Conditions acceptance, password confirmation and authentication.
+PARA: 
+PARA: Error Guessing – Used to test likely problem areas already identified in the system, including session-related problems and submission failure handling.
+PARA: 4.6.4 Automation and Tools
+PARA: 		
+PARA: 
+PARA: 
+PARA: Cypress is selected as the primary automated testing tool because the NexCorp HR Portal is a web-based application and Cypress supports browser-based End-to-End testing, user interaction simulation, assertions and controlled network failure testing. Google Chrome is used as the primary test browser because it is the selected browser for the project's test environment. 
+PARA: 
+PARA: 4.6.5 Test Data
+PARA: Test data will include valid, invalid, boundary and failure-triggering data.
+PARA: 	
+PARA: 
+PARA: 4.6.6 Metrics 
+PARA: The following metrics will be used to measure and evaluate the testing progress and results of the NexCorp HR Employee Registration & Management Portal. 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.7 Pass/Fail Criteria
+PARA: 4.7.1 Test Case Criteria 
+PARA: 		
+PARA: 		
+PARA: 
+PARA: 		
+PARA: 
+PARA: 
+PARA: 4.7.2 Overall Test Completion Criteria 
+PARA: Testing will be considered complete when the following criteria are met:
+PARA: 100% of planned critical/high-priority automated test cases are executed.
+PARA: All critical authentication, registration validation and API-failure tests pass before the final submission.
+PARA: No open critical defects remain.
+PARA: No open high-severity defect remains that prevents the main employee registration workflow or authenticated access.
+PARA: Any remaining medium or low defects are documented with severity, evidence and disposition.
+PARA: Test results and defect evidence are recorded and reproducible.
+PARA: Critical test cases affected by defect fixes are re-executed successfully to confirm that no regression problems are introduced. 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.8 Suspension and Resumption Criteria
+PARA: 4.8.1 Suspension Criteria 
+PARA: Testing will be temporarily suspended when any of the following conditions occur:
+PARA: 
+PARA: The application cannot start or the local server is unavailable for more than 30 minutes.
+PARA: A blocking defect prevents access to the majority of test functions, such as a persistent login failure affecting all protected pages.
+PARA: Database corruption or loss of test data prevents reliable execution.
+PARA: The application version changes significantly during test execution and a stable version cannot be identified. 
+PARA: Cypress cannot launch or execute the automated test suite because of a testing tool or environment failure. 
+PARA: 
+PARA: Resumption Criteria 
+PARA: Testing will resume when the following conditions are satisfied:
+PARA: The NexCorp HR Portal and local application server are restored and operating normally. 
+PARA: The blocking defect is fixed and the affected function can be tested again.
+PARA: Database and required test data have been restored or recreated.
+PARA: A stable application version has been identified and is ready for testing.
+PARA: Cypress and the required testing environment are functioning correctly.
+PARA: The test of application startup, login and navigation is successfully completed before the suspended testing continues.
+PARA: 
+PARA: 4.9 Environmental Needs
+PARA: 4.9.1 Hardware
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.9.2 Software Configuration
+PARA: 		
+PARA: 
+PARA: 
+PARA: Test Environment Configuration
+PARA: The application shall be started from the project directory before E2E execution.
+PARA: The SQLite database shall be available and contain appropriate test data where dashboard tests require it.
+PARA: Cypress shall be configured to use the local application URL.
+PARA: Tests shall use isolated or resettable test data where possible to avoid dependencies between test cases.
+PARA:  API interception shall be used only for controlled network-failure scenarios and shall not replace normal end-to-end API execution.
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.10  Responsibilities And Schedule
+PARA: 
+PARA: 4.10.1 Responsibilities 
+PARA: 
+PARA: 
+PARA: 	
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.10.2  Test Deliverables 
+PARA: 
+PARA: 
+PARA: 
+PARA: 4.10.2 Schedule 
+PARA: 
+PARA: 
+PARA: 		
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 	
+PARA: 
+PARA: 
+PARA: 
+PARA: 		
+PARA: 	
+PARA: 
+PARA: 5 Conclusion
+PARA: In conclusion, the NexCorp HR Employee Registration And Management Portal was created to enhance the effectiveness and structure of HR processes within NexCorp Corporation. However, thorough testing is very crucial to confirm that the platform functions correctly and dependably according to its design specifications.
+PARA: This initiative utilizes Cypress v16.1.0 to create an automated End-to-End (E2E) test suite for the systematic assessment of the portal's essential features. Testing emphasizes essential user workflows, which encompass the five-step registration procedure, validation rules for inputs, authentication and access management, as well as handling network errors. Positive and negative test cases, along with automated checks, are employed to confirm anticipated system behavior and assess response strategies amid API failures.
+PARA: In the end, this methodical testing approach uncovers essential functional flaws and offers useful insights for enhancements ahead. This project guarantees a more reliable, strong, and efficient HR registration management system by confirming essential features through consistent test execution.
+PARA: 
+PARA: Test Case Design Items
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: fg 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+PARA: 
+TABLE 0
+Feature | Positive Scenarios | Negative / Boundary Scenarios | Risk
+Login / Account | Login with valid HR Staff credentials and access the portal successfully.  | Empty credentials, unregistered email, incorrect password, and unauthorized access to protected pages.  | High
+Create HR Staff Account  | Create an HR Staff account using valid required information.  | Missing required information, invalid email, password mismatch, or duplicate account.  | Medium
+Enter Personal Information  | Enter valid employee personal information and proceed to the next step.  | Empty first/last name, numbers in name fields, invalid email, or missing required information.  | High
+Enter Account Credentials  | Enter valid username and matching password and proceed successfully.  | Empty password, mismatched password and confirmation or missing required credentials.  | High
+Enter Address Details  | Enter the employee's complete residential address information.  | Missing or incomplete address information.  | Medium
+Enter Employment and Professional Profile  | Enter the employee's employment and professional information and accept the Terms and Conditions.  | Missing required information or Terms and Conditions not accepted.  | Medium
+Review and Submit Registration  | Review the employee's information and successfully submit a valid registration.  | Incomplete or invalid information prevents successful submission.  | High
+Employee Directory  | View, search, filter, view employee details, export records, and offboard an employee.  | Search for an unknown employee, handle no available records, or verify that an offboarded employee no longer appears.  | High
+HR Dashboard  | View current employee statistics and recent employee registrations.  | Handle unavailable or empty employee information appropriately.  | Medium
+TABLE 1
+Feature Not to be Tested | Reason for Exclusion
+Two-Factor Authentication (2FA) functionality  | The 2FA preference is recorded during employee registration, but the actual authentication process using 2FA is not tested. 
+Network Security and Penetration Testing | Vulnerability scanning and penetration testing  are outside the scope of this project. 
+Cross-Browser Compatibility | The system is tested using Google Chrome only which compatibility with other web browsers is not evaluated. 
+Production Deployment and Cloud Hosting | Testing is performed in a local development environment, so production servers and cloud deployment are not included. 
+Third-Party Infrastructure | Failures involving external infrastructure outside the NexCorp application and its local services are not included.
+Performance and Load Testing  | The testing focuses on functional behaviour and does not evaluate system performance under heavy workloads or multiple simultaneous users. 
+TABLE 2
+Level / Type | Application in This Project | Purpose
+End-to-End Testing | Complete HR Staff workflows using Cypress browser automation  | Verify that complete user workflows operate correctly from login to employee registration and submission. 
+Functional Testing | Login, registration form, navigation, Directory and Dashboard  | Verify that each system function produces the expected result. 
+Negative Testing | Invalid input, incorrect credentials, incomplete forms and submission failures  | Verify that the system handles invalid conditions correctly and displays appropriate feedback. 
+Regression Testing | Re-run automated test cases after changes or defect fixes  | Ensure that existing functions continue to work after modifications. 
+Integration Testing | Interaction between browser, REST API and SQLite database  | Verify that employee information flows correctly between system components. 
+TABLE 3
+Tool/Technology | Use
+Cypress v16.1.0 | Automated E2E browser tests, assertions and API interception
+Google Chrome | Primary browser under test
+Node.js / Express.js | Application backend and REST API
+SQLite | Persistent employee/account data
+JavaScript | Cypress test implementation
+VS Code | Test development and execution environment
+Cypress Test Runner / CLI | Interactive and headless test execution and result reporting
+TABLE 4
+Data Category | Examples / Use
+Valid employee data | Alphabetic names, valid email, matching passwords, complete address and employment data
+Invalid name | Sarah123 / Connor99 to verify name validation
+Invalid email | sarahconnor_at_nexcorp.com to verify missing @
+Password mismatch | Password and Confirm Password contain different values
+Empty login | Blank corporate email and password
+Invalid login | Unregistered email or incorrect password
+API failure | Cypress cy.intercept() with forceNetworkError for POST /api/register
+Directory data | Seeded/sample employees and newly registered employee records
+TABLE 5
+Metric | Description
+Test Execution Rate | Measures the percentage of planned test cases that have been executed.
+Pass Rate | Measures the percentage of executed test cases that pass successfully.
+Fail Rate | Measures the percentage of executed test cases that fail.
+Defect Count by Severity | Records the number of defects identified according to Critical, High, Medium, and Low severity levels.
+Feature Coverage | Measures whether the planned system features, such as login, employee registration, Employee Directory, and Dashboard, have been tested.
+Regression Status | Records whether previously tested functions still work correctly after defects are fixed or changes are made.
+TABLE 6
+Condition | Pass Criteria | Fail Criteria
+Functional behavior | Actual result matches expected result with correct API behavior. | Any functional result differs from the expected result.
+Validation | Invalid input is rejected and appropriate error feedback is visible. | Invalid data is accepted, saved or no appropriate feedback is shown.
+Authentication | Valid users gain access and invalid/unauthorized users are denied. | Valid user is denied or unauthorized user gains protected access.
+Session persistence | Authenticated session remains valid for protected pages as designed. | Authenticated user is redirected incorrectly or unauthorized access is allowed.
+API submission | Successful request produces correct confirmation and persistent record. | Submission fails silently, produces incorrect state or corrupts data.
+Network failure | Failure message/visual state is displayed to the user. | Failure is silent, misleading or leaves the UI in an incorrect state.
+Regression | Previously passing critical tests remain passing after fixes. | A previously passing critical test fails after a change.
+TABLE 7
+Hardware | Requirement
+Laptop | Windows 11-compatible computer capable of running the NexCorp HR Portal and Cypress testing environment.
+Memory (RAM) | Sufficient RAM to run Node.js, Google Chrome, Visual Studio Code, SQLite, and Cypress simultaneously.
+Storage | Sufficient storage for the application, test scripts, database, screenshots, and test reports.
+Network Connection | Stable Internet/network connection for package installation and required development resources.
+TABLE 8
+Component | Required Configuration
+Operating System | Windows 11
+Browser | Google Chrome – primary test browser
+Node.js | Node.js runtime installed and available in PATH
+Application Server | Node.js + Express.js, running locally
+Database | SQLite
+Test Framework | Cypress v16.1.0
+Editor | Visual Studio Code
+Application URL | http://localhost:3000
+Test Runner | Cypress interactive runner and/or headless CLI
+TABLE 9
+Name | Role | Responsibilities
+ / Farah Wahida |  / Test Manager | Define the testing objectives, scope, testing approach and completion criteria. / Assign testing activities and specific modules to team members. / Monitor the progress of test case preparation, Cypress implementation, test execution and defect reporting. / Review the overall test plan and test cases.  / Ensure that testing evidence, such as screenshots, Cypress results and defect records, is properly documented.
+Uswatul Hasanah | Test Analyst | Analyze system user flows and features to identify E2E testing conditions for Cypress automation. / Design positive,negative, and edge-case test scenarios for input validation and form navigation. / Prepare test data and configure API network interception using cy.intercept() for failure scenarios. / Define expected Cypress assertions, UI states, and pass/fail criteria for each test case. / Analyze Cypress test runner logs, screenshots, and execution results to document defects.
+Nursyasya Aina  | Test Engineer | Develop test cases for employee registration, authentication, validation, and other main system functions based on system requirements, covering valid and invalid inputs. / Execute functional and negative testing to verify system functions and identify errors through invalid inputs and incorrect user actions. / Develop and run Cypress E2E automated tests to simulate HR Staff interactions and support regression testing. / Identify and document defects by recording the expected result, actual result, and reproduction steps. / Analyse and report test results by reviewing manual and automated testing outcomes and summarising passed, failed, and identified issues. / 
+Nurul Syazwani | Automation Test Engineer | Develop and maintain Cypress End-to-End (E2E) automated test scripts based on the approved test cases and system requirements. / Automate testing for employee registration, form navigation, input validation, authentication and submission error handling. / Implement Cypress commands, selectors and assertions to verify expected system behaviour and user interface responses. / Configure automated test execution for both positive and negative test scenarios, including simulated backend or network request failures. / Review test execution results, investigate failed automated tests and update test scripts when required. / Organize Cypress test files, screenshots and execution evidence to support defect reporting and regression testing.
+TABLE 10
+Deliverable | Description | Owner
+Test Plan | Defines the testing scope, approach, criteria, environment, responsibilities, and schedule. | Test Manager
+Test Cases | Documents the test scenarios, test data, expected results, and pass/fail conditions for the planned system functions. |  Test Engineer
+Cypress Test Scripts | Automated E2E test scripts covering the selected NexCorp HR Portal workflows. | Automation Test Engineer
+Test Data | Valid, invalid, and boundary data used to test employee registration, authentication, and other functions. | Test Analyst
+Test Execution Results | Records the Pass/Fail results and testing evidence obtained during test execution. | Automation Test Engineer
+Defect Reports | Documents identified defects, including severity, expected result, actual result, reproduction steps, and evidence. | Test Engineer
+Regression Results | Records the results of retesting and regression testing after defects are fixed or system changes are made. |  Automation Test Engineer
+Final Test Report | Summarizes test coverage, test results, defects, metrics, and overall testing findings. | Test Manager
+TABLE 11
+Week | Phase | Key Activities | Key Deliverable
+Week 1 | Project Setup Initialization |  Set up the NexCorp HR Portal project. / Install and configure Cypress. / Verify that the application and Cypress testing environment can run successfully  | Testing Environment Ready
+Week 2 | Requirement Analysis | Review system user flows and key features to identify testing conditions,risks and priority areas. | Feature And Requirement Checklist
+Week 3 | Test Planning | Draft the project Proposal document and initial Test Plan document. | Initial Test Plan 
+Week 4 | Test Case Design  | Design test cases for login, signup, five-step registration, validation, directory, dashboard, and API interactions.  | Test Cases Document 
+Week 5 | Test Scripting  | Convert the designed test cases into Cypress automated tests. / Prepare valid, invalid and boundary test data.  | Automated Test Cases Draft 
+Week 6 | Advanced Test Scenarios  | Complete negative, boundary, authentication and API failure scenarios using Cypress interception where required. authentication. | Completed Test Suite 
+Week 7 | Test Review And Readiness  | Review test cases and scripts. / Verify test data, check test environment / Perform smoke testing before full execution.  | Test Execution Ready 
+Week 8 | First Test Execution | Run the complete automated test suite. / Record pass/fail results. / Identify defects, and collect evidence.  | Initial Execution Logs And Defect List
+Week 9 | Defect Fixing And Retesting | Verify reported defects. / Rerun failed test cases. / Perform regression testing to ensure fixes do not affect existing functions.  | Bug Verification And Retest Logs
+Week 10 | Final Execution  | Perform the final clean execution of the automated test suite. / Generate the final Cypress test results.  | Test Suite and Project Test Report
+Week 11 | Test Analysis And Report Writing | Analyse testing outcomes. / summarize defect severity. / Prepare the final testing report.  | Final Testing Report Draft
+Week 12 | Documentation Review And Submission | Review and finalize the test plan, test cases, test results, defect evidence and final report before submission.  | Complete Testing Analysis Report
+Week 13 | Presentation And Project Sign Off | Prepare presentation materials. / Present testing outcomes and findings. /  Complete project sign-off.  | Final Project Presentation
+TABLE 12
+Module Name | Employee Registration — Step 4:Role And Profile | Test Case Description | Test occupation, company, experience, salary, and bio using valid and invalid inputs; verify review and submission behaviour.
+Tester Name | Uswatul Hasanah Binti Mathali | Date Tested | 19/10/2026
+Reviewed By | Farah Wahida Binti Ahmad Faizu | Prerequisites | 1. Application is running. /  2. Chrome browser is available. /  3. User is logged in. /  4. Steps 1–3 contain valid required data. /  5. Navigate to Step 4.
+Test Priority | High | Postrequisites | Remove test employee records created during successful submission tests.
+Version | 1.0 | Test Type | Manual

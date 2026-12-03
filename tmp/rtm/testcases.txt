@@ -1,0 +1,71 @@
+STTPK3023 SOFTWARE TESTING
+TEST CASE DESIGN DOCUMENT - EXAMPLE
+
+ISO/IEC/IEEE 29119 defines a test case as a set of preconditions, inputs, and expected results developed to drive execution of a test item. Preconditions can include the required state of the test environment, test data, and test item
+
+
+Example:
+
+
+
+
+
+
+
+Requirement Traceability
+I would also require students to include a Requirements Traceability Matrix (RTM).
+This is useful because it demonstrates that the test cases are actually derived from the requirements/test basis.
+For example:
+This creates the chain:
+Requirement → Test Scenario → Test Case → Expected Result → Actual Result → Defect
+
+
+
+
+
+
+
+Test Coverage Summary
+For example:
+15 requirements identified
+15 requirements covered
+35 test cases designed
+Requirements coverage = 100%
+The 29119 series explicitly treats test coverage as a measurable degree to which specified coverage items have been exercised by test cases.
+
+No. | Test Case Design Item | What should be presented
+1 | Test Case ID | Unique identifier, e.g. TC-LOGIN-001
+2 | Requirement / Test Basis | Requirement, use case, user story, or specification from which the test is derived
+3 | Test Scenario / Test Objective | What functionality or behaviour is being tested
+4 | Test Design Technique | Technique used to derive the test case, e.g. Equivalence Partitioning, Boundary Value Analysis
+5 | Preconditions | Conditions that must exist before executing the test
+6 | Test Data / Inputs | Values, credentials, quantities, dates, API data, etc. used during testing
+7 | Test Steps / Procedure | Ordered actions performed by the tester
+8 | Expected Result | Observable result that should occur if the system behaves correctly
+9 | Actual Result | Result observed during execution
+10 | Pass/Fail Status | Whether actual result matches expected result
+11 | Priority / Risk | Importance or risk level of the test
+12 | Postconditions | Expected state after test execution, where relevant
+13 | Defect ID | Reference to Jira/bug report if the test fails
+Field | Description
+Test Case ID | TC-LOGIN-001
+Requirement ID | REQ-LOGIN-001
+Test Scenario | Verify login using valid credentials
+Test Objective | To verify that a registered user can successfully log in
+Design Technique | Equivalence Partitioning
+Priority | High
+Preconditions | User account exists; application is available; login page is accessible
+Test Data | Valid registered email and password
+Test Steps | 1. Open login page. 2. Enter valid email. 3. Enter valid password. 4. Click Login.
+Expected Result | User is authenticated and redirected to the appropriate authenticated page.
+Actual Result | To be recorded during execution
+Status | Pass / Fail
+Defect ID | To be recorded if failed
+Postcondition | User session is established
+Requirement ID | Requirement | Test Case ID | Test Scenario | Result
+REQ-LOGIN-001 | Registered users shall be able to log in | TC-LOGIN-001 | Valid login | Pass
+REQ-LOGIN-001 | Registered users shall be able to log in | TC-LOGIN-002 | Invalid password | Pass
+REQ-CART-001 | System shall calculate subtotal correctly | TC-CART-001 | Single item calculation | Pass
+REQ-CART-002 | System shall calculate tax correctly | TC-CART-002 | Tax calculation | Pass
+REQ-PAY-001 | System shall process successful payment | TC-PAY-001 | Successful payment | Pass
+REQ-PAY-002 | System shall handle failed payment | TC-PAY-002 | Declined payment | Pass

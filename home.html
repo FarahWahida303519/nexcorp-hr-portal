@@ -22,8 +22,10 @@
             <a href="home.html" class="cta">Home</a>
             <a href="index.html" data-cy="nav-application">Register Employee</a>
             <a href="directory.html">Employee Directory</a>
-            <span id="navUserBadge" style="color: #5eead4; font-size: 13px; align-self: center; margin-left: 8px; font-weight: 600;"></span>
-            <button type="button" onclick="logout()" style="background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; font-weight: 500;">
+            <span id="navUserBadge"
+                style="color: #5eead4; font-size: 13px; align-self: center; margin-left: 8px; font-weight: 600;"></span>
+            <button type="button" onclick="logout()"
+                style="background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; font-weight: 500;">
                 Sign out
             </button>
         </div>
@@ -37,10 +39,12 @@
             <div class="hero-content">
                 <span class="badge-pill">Enterprise Workforce Operations</span>
                 <h1>Company Employee Registration & Management Portal</h1>
-                <p>Welcome to the central workforce portal. Seamlessly register new team members, inspect company dossiers, track department metrics, and maintain corporate compliance.</p>
+                <p>Welcome to the central workforce portal. Seamlessly register new team members, inspect company
+                    dossiers, track department metrics, and maintain corporate compliance.</p>
                 <div class="hero-actions">
                     <a href="index.html" class="btn-primary" data-cy="btn-hero-register">➕ Register New Employee</a>
-                    <a href="directory.html" class="btn-secondary" data-cy="btn-hero-directory">👥 Browse Employee Directory</a>
+                    <a href="directory.html" class="btn-secondary" data-cy="btn-hero-directory">👥 Browse Employee
+                        Directory</a>
                 </div>
             </div>
         </section>
@@ -78,26 +82,31 @@
         </section>
 
         <!-- Feature Spotlight Cards -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 32px;">
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 32px;">
             <div class="feature-box">
                 <div class="feature-icon">📝</div>
                 <h3>Standardized Onboarding</h3>
-                <p>5-step structured registration capturing identity verification, credentials, address relocation, role designation, and compliance acceptance.</p>
+                <p>5-step structured registration capturing identity verification, credentials, address relocation, role
+                    designation, and compliance acceptance.</p>
                 <a href="index.html" class="feature-link">Open Registration Form &rarr;</a>
             </div>
 
             <div class="feature-box">
                 <div class="feature-icon">🔍</div>
                 <h3>Interactive Employee Directory</h3>
-                <p>Real-time searchable personnel directory with department filters, comprehensive dossier previews, and instant CSV spreadsheet report export.</p>
+                <p>Real-time searchable personnel directory with department filters, comprehensive dossier previews, and
+                    instant CSV spreadsheet report export.</p>
                 <a href="directory.html" class="feature-link">View Employee Roster &rarr;</a>
             </div>
 
             <div class="feature-box">
                 <div class="feature-icon">⚡</div>
                 <h3>Quick Demo Seed Generator</h3>
-                <p>Instantly pre-populate sample employee profiles (Engineering, Security, HR, Finance) to test data workflows, search, and exports in 1 click.</p>
-                <button type="button" id="btnSeedSample" class="btn-secondary" style="margin-top: 12px; font-size: 13px; padding: 8px 14px;">
+                <p>Instantly pre-populate sample employee profiles (Engineering, Security, HR, Finance) to test data
+                    workflows, search, and exports in 1 click.</p>
+                <button type="button" id="btnSeedSample" class="btn-secondary"
+                    style="margin-top: 12px; font-size: 13px; padding: 8px 14px;">
                     🌱 Load Sample Employees
                 </button>
             </div>
@@ -106,7 +115,8 @@
         <!-- 5-Step Registration Pipeline Overview -->
         <section class="section-card" style="margin-top: 36px;">
             <h2 style="margin: 0 0 8px; font-size: 20px;">Onboarding Registration Pipeline</h2>
-            <p style="margin: 0 0 24px; color: var(--muted); font-size: 14px;">Every newly onboarded team member undergoes a verified 5-stage registration flow:</p>
+            <p style="margin: 0 0 24px; color: var(--muted); font-size: 14px;">Every newly onboarded team member
+                undergoes a verified 5-stage registration flow:</p>
             <div class="pipeline-steps">
                 <div class="pipe-step">
                     <div class="pipe-num">1</div>
@@ -138,12 +148,15 @@
 
         <!-- Recent Registered Employees Ticker -->
         <section class="section-card" style="margin-top: 32px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                 <div>
                     <h2 style="margin: 0; font-size: 20px;">Recent Employee Registrations</h2>
-                    <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Latest team members registered in the company database</p>
+                    <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Latest team members registered in
+                        the company database</p>
                 </div>
-                <a href="directory.html" class="btn-secondary" style="font-size: 13px; padding: 7px 14px;">View All in Directory</a>
+                <a href="directory.html" class="btn-secondary" style="font-size: 13px; padding: 7px 14px;">View All in
+                    Directory</a>
             </div>
 
             <div id="recentEmployeesTableWrapper" style="overflow-x: auto;">
@@ -160,7 +173,8 @@
                     </thead>
                     <tbody id="recentEmployeesBody">
                         <tr>
-                            <td colspan="6" style="text-align: center; color: var(--muted); padding: 24px;">Loading employee records...</td>
+                            <td colspan="6" style="text-align: center; color: var(--muted); padding: 24px;">Loading
+                                employee records...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -235,12 +249,12 @@
         }
 
         // Seed sample employees button
-        document.getElementById('btnSeedSample').addEventListener('click', function() {
+        document.getElementById('btnSeedSample').addEventListener('click', function () {
             this.disabled = true;
             this.textContent = '🌱 Seeding...';
             fetch('/api/seed', {
-                    method: 'POST'
-                })
+                method: 'POST'
+            })
                 .then(res => res.json())
                 .then(data => {
                     alert('Sample employee records added successfully!');

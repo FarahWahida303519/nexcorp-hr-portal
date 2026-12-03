@@ -1,0 +1,145 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T04:18:39.730Z",
+    "end": "2026-11-24T04:18:43.590Z",
+    "duration": 3860,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "28e94825-c19b-4845-9aed-678c940a1cbd",
+      "title": "",
+      "fullFile": "cypress\\e2e\\project_diagnostics.cy.js",
+      "file": "cypress\\e2e\\project_diagnostics.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5a84da42-689a-42d2-979f-c7958aa0b8b8",
+          "title": "Project diagnostics: detect errors and explain likely causes",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "detects JavaScript errors while opening key pages",
+              "fullTitle": "Project diagnostics: detect errors and explain likely causes detects JavaScript errors while opening key pages",
+              "timedOut": null,
+              "duration": 511,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const runtimeErrors = [];\ncy.on('window:before:load', win => {\n  win.addEventListener('error', event => runtimeErrors.push(event.message));\n});\n['home.html', 'login.html', 'signup.html', 'index.html', 'directory.html'].forEach(page => {\n  visitAsUser(page);\n  cy.document().its('readyState').should('equal', 'complete');\n  cy.get('body').should('be.visible');\n  cy.then(() => {\n    expect(runtimeErrors, `JavaScript runtime errors after loading ${page}`).to.deep.equal([]);\n  });\n});",
+              "err": {},
+              "uuid": "fa583843-f6f3-41c4-b3b1-61f14cb7d3d9",
+              "parentUUID": "5a84da42-689a-42d2-979f-c7958aa0b8b8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "detects missing or incorrectly typed login and signup fields",
+              "fullTitle": "Project diagnostics: detect errors and explain likely causes detects missing or incorrectly typed login and signup fields",
+              "timedOut": null,
+              "duration": 389,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "visitAsUser('login.html');\ndiagnostic('login email input exists and uses email type', 'Missing login form markup, selector changed, or email field has the wrong HTML type.', () => {\n  cy.get('#loginEmail').should('be.visible').and('have.attr', 'type', 'email');\n});\ndiagnostic('login password input exists and uses password type', 'Missing password field or the password input is configured with an unsafe or incorrect type.', () => {\n  cy.get('#loginPassword').should('be.visible').and('have.attr', 'type', 'password');\n});\ndiagnostic('empty login is rejected with an explanation', 'Login submit handler may be missing or may not validate blank credentials.', () => {\n  cy.get('[data-cy=\"btn-login\"]').click();\n  cy.get('[data-cy=\"login-message\"]').should('be.visible').and('have.class', 'error').and('contain.text', 'enter both');\n});\nvisitAsUser('signup.html');\n[['#signupName', 'text', 'Signup name field is missing or should be a text input.'], ['#signupEmail', 'email', 'Signup email field is missing or has the wrong input type.'], ['#signupPassword', 'password', 'Signup password field is missing or does not hide the password.'], ['#signupConfirm', 'password', 'Password confirmation field is missing or has the wrong input type.']].forEach(([selector, type, why]) => {\n  diagnostic(`${selector} exists with type=${type}`, why, () => {\n    cy.get(selector).should('be.visible').and('have.attr', 'type', type);\n  });\n});\ndiagnostic('empty signup is rejected with a reason', 'Signup validation may not run, or the page may not show its validation message.', () => {\n  cy.get('[data-cy=\"btn-signup\"]').click();\n  cy.get('[data-cy=\"signup-message\"]').should('be.visible').and('have.class', 'error').and('contain.text', 'required');\n});",
+              "err": {},
+              "uuid": "ed0294d2-d75c-4a94-bdd2-1ac87b42f0f1",
+              "parentUUID": "5a84da42-689a-42d2-979f-c7958aa0b8b8",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "detects missing fields and invalid data types in all onboarding steps",
+              "fullTitle": "Project diagnostics: detect errors and explain likely causes detects missing fields and invalid data types in all onboarding steps",
+              "timedOut": null,
+              "duration": 1743,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', /\\/api\\/(v1\\/)?register$/, {\n  statusCode: 201,\n  body: {\n    message: 'Diagnostic submission accepted',\n    employeeId: 'EMP-DIAG-001'\n  }\n}).as('diagnosticSubmit');\nvisitAsUser('index.html');\nconst fieldTypes = [['#firstName', 'text'], ['#middleName', 'text'], ['#lastName', 'text'], ['#email', 'email'], ['#phone', 'tel'], ['#dob', 'date'], ['#nationalId', 'text'], ['#username', 'text'], ['#password', 'password'], ['#confirmPassword', 'password'], ['#securityAnswer', 'text'], ['#enable2FA', 'checkbox'], ['#street1', 'text'], ['#street2', 'text'], ['#city', 'text'], ['#state', 'text'], ['#postalCode', 'text'], ['#occupation', 'text'], ['#company', 'text'], ['#experience', 'number'], ['#annualIncome', 'number'], ['#techSkillLevel', 'range'], ['#preferredTheme', 'hidden'], ['#terms', 'checkbox']];\nfieldTypes.forEach(([selector, type]) => {\n  diagnostic(`${selector} has type=${type}`, `Field ${selector} may be missing from the form or use the wrong HTML data type.`, () => {\n    cy.get(selector).should('have.attr', 'type', type);\n  });\n});\ndiagnostic('required personal information rejects blank submission', 'First name, last name, email, matching passwords, or acceptance of terms is not being validated.', () => {\n  cy.get('[data-cy=\"btn-next-1\"]').click();\n  cy.get('[data-cy=\"btn-next-2\"]').click();\n  cy.get('[data-cy=\"btn-next-3\"]').click();\n  cy.get('[data-cy=\"btn-next-4\"]').click();\n  cy.get('[data-cy=\"btn-submit-final\"]').click();\n  cy.get('[data-cy=\"api-result-box\"]').should('be.visible').and('have.class', 'failure').and('contain.text', 'Validation Error');\n});\n// Fill the required fields correctly to tell validation defects from API defects.\ncy.get('#firstName').type('Diagnostic');\ncy.get('#lastName').type('User');\ncy.get('#email').type('diagnostic.user@example.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\ncy.get('#password').type('SafePass123!');\ncy.get('#confirmPassword').type('SafePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('#terms').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\ncy.get('[data-cy=\"btn-submit-final\"]').click();\ncy.wait('@diagnosticSubmit');\ndiagnostic('valid employee form reaches success state', 'If validation passed but this fails, inspect the submit handler, API URL, response status, and response JSON shape.', () => {\n  cy.get('[data-cy=\"api-result-box\"]', {\n    timeout: 10000\n  }).should('be.visible').and('have.class', 'success').and('contain.text', 'Diagnostic submission accepted');\n});",
+              "err": {},
+              "uuid": "9220b4db-9c7c-4bde-97e2-dfb63ae26255",
+              "parentUUID": "5a84da42-689a-42d2-979f-c7958aa0b8b8",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "fa583843-f6f3-41c4-b3b1-61f14cb7d3d9",
+            "ed0294d2-d75c-4a94-bdd2-1ac87b42f0f1",
+            "9220b4db-9c7c-4bde-97e2-dfb63ae26255"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2643,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true,
+        "reportPageTitle": "Assignment 1 - Cypress Test Report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

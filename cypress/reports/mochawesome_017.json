@@ -1,0 +1,221 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T04:16:30.736Z",
+    "end": "2026-11-24T04:16:42.127Z",
+    "duration": 11391,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f07a472a-9a04-4e3e-9857-247112ca6362",
+      "title": "",
+      "fullFile": "cypress\\e2e\\error_detection.cy.js",
+      "file": "cypress\\e2e\\error_detection.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+          "title": "Assignment 1: Comprehensive Error Detection & Validation Suite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TEST 1: Should detect error and redirect to Step 1 if First Name contains numbers",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 1: Should detect error and redirect to Step 1 if First Name contains numbers",
+              "timedOut": null,
+              "duration": 2385,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('http://localhost:3000/index.html');\n// Step 1: Intentionally type numbers into First Name\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah123'); // <-- INVALID (contains digits)\ncy.get('[data-cy=\"input-last-name\"]').type('Connor');\ncy.get('[data-cy=\"input-email\"]').type('sarah.connor@nexcorp.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// Step 2: Valid credentials\ncy.get('[data-cy=\"input-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\n// Step 3: Address\ncy.get('[data-cy=\"input-street1\"]').type('742 Evergreen Terrace');\ncy.get('[data-cy=\"btn-next-3\"]').click();\n// Step 4: Role & Terms\ncy.get('[data-cy=\"checkbox-terms\"]').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Step 5: Click Submit\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// ASSERTIONS FOR ERROR DETECTION:\n// 1. System must block submission and redirect back to Step 1\ncy.get('[data-cy=\"page-title-1\"]').should('be.visible');\n// 2. Specific First Name error message must become visible\ncy.get('[data-cy=\"err-first-name\"]').should('be.visible').and('contain.text', 'First name is required and cannot contain numbers');\n// 3. Status box must indicate validation failure\ncy.get('[data-cy=\"api-result-box\"]').should('be.visible').and('have.class', 'failure').and('contain.text', 'Validation Error');",
+              "err": {},
+              "uuid": "bc606e20-259d-47c8-9bcd-d9e4b5a306e9",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TEST 2: Should detect error if Last Name contains numbers",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 2: Should detect error if Last Name contains numbers",
+              "timedOut": null,
+              "duration": 1201,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('http://localhost:3000/index.html');\n// Step 1: Valid first name, but Last Name has numbers\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah');\ncy.get('[data-cy=\"input-last-name\"]').type('Connor99'); // <-- INVALID\ncy.get('[data-cy=\"input-email\"]').type('sarah.connor@nexcorp.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// Fill remaining steps\ncy.get('[data-cy=\"input-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('[data-cy=\"checkbox-terms\"]').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Submit\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// ASSERTIONS:\ncy.get('[data-cy=\"page-title-1\"]').should('be.visible');\ncy.get('[data-cy=\"err-last-name\"]').should('be.visible').and('contain.text', 'Last name is required and cannot contain numbers');",
+              "err": {},
+              "uuid": "ebf6da28-f26c-4bf9-879c-91ad392a8f74",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TEST 3: Should detect error if Email format is missing \"@\"",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 3: Should detect error if Email format is missing \"@\"",
+              "timedOut": null,
+              "duration": 1247,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('http://localhost:3000/index.html');\n// Step 1: Invalid email without @\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah');\ncy.get('[data-cy=\"input-last-name\"]').type('Connor');\ncy.get('[data-cy=\"input-email\"]').type('sarahconnor_at_nexcorp.com'); // <-- INVALID\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// Fill required credentials\ncy.get('[data-cy=\"input-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('[data-cy=\"checkbox-terms\"]').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Submit\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// ASSERTIONS:\ncy.get('[data-cy=\"page-title-1\"]').should('be.visible');\ncy.get('[data-cy=\"err-email\"]').should('be.visible').and('contain.text', 'Valid corporate email is required');",
+              "err": {},
+              "uuid": "6d6e57ba-b6d9-4dcc-b3e8-22d1834d1c1f",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TEST 4: Should detect error and redirect to Step 2 if passwords do not match",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 4: Should detect error and redirect to Step 2 if passwords do not match",
+              "timedOut": null,
+              "duration": 1262,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('http://localhost:3000/index.html');\n// Step 1: Valid personal details\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah');\ncy.get('[data-cy=\"input-last-name\"]').type('Connor');\ncy.get('[data-cy=\"input-email\"]').type('sarah.connor@nexcorp.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// Step 2: Mismatched passwords\ncy.get('[data-cy=\"input-password\"]').type('CorrectPassword123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('DifferentPassword999!'); // <-- MISMATCH\ncy.get('[data-cy=\"btn-next-2\"]').click();\n// Advance to submit\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('[data-cy=\"checkbox-terms\"]').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Submit\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// ASSERTIONS:\n// 1. Should redirect user back to Step 2 (Account Credentials)\ncy.get('[data-cy=\"page-title-2\"]').should('be.visible');\n// 2. Error message for password mismatch must be visible\ncy.get('[data-cy=\"err-confirm-password\"]').should('be.visible').and('contain.text', 'Passwords must match and cannot be empty');",
+              "err": {},
+              "uuid": "72d29c65-44f2-4011-91dc-47d018266bfd",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TEST 5: Should detect error and redirect to Step 4 if Terms & Conditions are not checked",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 5: Should detect error and redirect to Step 4 if Terms & Conditions are not checked",
+              "timedOut": null,
+              "duration": 1135,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('http://localhost:3000/index.html');\n// Fill Step 1\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah');\ncy.get('[data-cy=\"input-last-name\"]').type('Connor');\ncy.get('[data-cy=\"input-email\"]').type('sarah.connor@nexcorp.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// Fill Step 2\ncy.get('[data-cy=\"input-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\n// Fill Step 3\ncy.get('[data-cy=\"btn-next-3\"]').click();\n// Step 4: Leave terms unchecked!\ncy.get('[data-cy=\"checkbox-terms\"]').should('not.be.checked');\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Step 5: Submit\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// ASSERTIONS:\n// 1. System must redirect back to Step 4 for missing terms\ncy.get('[data-cy=\"page-title-4\"]').should('be.visible');\n// 2. Global status box displays validation failure\ncy.get('[data-cy=\"api-result-box\"]').should('be.visible').and('have.class', 'failure').and('contain.text', 'Validation Error');",
+              "err": {},
+              "uuid": "e946a622-dc68-4669-937f-c5ca7732cf4e",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TEST 6: Should detect submission network failure and display \"Failed to fetch\" error",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 6: Should detect submission network failure and display \"Failed to fetch\" error",
+              "timedOut": null,
+              "duration": 1531,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Mock a network failure when submitting to the backend API\ncy.intercept('POST', '/api/register', {\n  forceNetworkError: true\n}).as('networkCrash');\ncy.visit('http://localhost:3000/index.html');\n// Fill all required fields correctly\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah');\ncy.get('[data-cy=\"input-last-name\"]').type('Connor');\ncy.get('[data-cy=\"input-email\"]').type('sarah.connor@nexcorp.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\ncy.get('[data-cy=\"input-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('SecurePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('[data-cy=\"checkbox-terms\"]').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Click Final Submit\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// ASSERTIONS:\n// 1. Verify the network intercept captured the failure\ncy.wait('@networkCrash');\n// 2. Result box must be visible with failure styling and exact error message\ncy.get('[data-cy=\"api-result-box\"]').should('be.visible').and('have.class', 'failure').and('contain.text', 'Submission failed: Failed to fetch');",
+              "err": {},
+              "uuid": "5d8ce226-a428-4053-9d57-05b6d62a4446",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TEST 7: Should detect authentication errors on empty or invalid login credentials",
+              "fullTitle": "Assignment 1: Comprehensive Error Detection & Validation Suite TEST 7: Should detect authentication errors on empty or invalid login credentials",
+              "timedOut": null,
+              "duration": 713,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('http://localhost:3000/login.html');\n// Scenario A: Click login with empty fields\ncy.get('[data-cy=\"btn-login\"]').click();\ncy.get('[data-cy=\"login-message\"]').should('be.visible').and('have.class', 'error').and('contain.text', 'enter both corporate email and password');\n// Scenario B: Enter incorrect credentials\ncy.get('[data-cy=\"input-login-email\"]').type('nonexistent.user@nexcorp.com');\ncy.get('[data-cy=\"input-login-password\"]').type('WrongPassword999!');\ncy.get('[data-cy=\"btn-login\"]').click();\ncy.get('[data-cy=\"login-message\"]').should('be.visible').and('have.class', 'error').and('contain.text', 'incorrect');",
+              "err": {},
+              "uuid": "47959a05-412d-4a4d-ba4d-367bb94c8c8f",
+              "parentUUID": "d716f02c-c1c6-471b-bd7a-f2cb57d58c1a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bc606e20-259d-47c8-9bcd-d9e4b5a306e9",
+            "ebf6da28-f26c-4bf9-879c-91ad392a8f74",
+            "6d6e57ba-b6d9-4dcc-b3e8-22d1834d1c1f",
+            "72d29c65-44f2-4011-91dc-47d018266bfd",
+            "e946a622-dc68-4669-937f-c5ca7732cf4e",
+            "5d8ce226-a428-4053-9d57-05b6d62a4446",
+            "47959a05-412d-4a4d-ba4d-367bb94c8c8f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 9474,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true,
+        "reportPageTitle": "Assignment 1 - Cypress Test Report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

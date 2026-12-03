@@ -1,0 +1,111 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-11-24T04:19:47.008Z",
+    "end": "2026-11-24T04:19:54.737Z",
+    "duration": 7729,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "cc245958-3571-4ead-9846-396856050552",
+      "title": "",
+      "fullFile": "cypress\\e2e\\submission_error.cy.js",
+      "file": "cypress\\e2e\\submission_error.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4db20fc9-fa9d-4470-ab1c-eb33c1623c45",
+          "title": "Employee Registration - Submission Error Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should detect when form submission fails and shows the error box",
+              "fullTitle": "Employee Registration - Submission Error Test should detect when form submission fails and shows the error box",
+              "timedOut": null,
+              "duration": 6483,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// --- STEP 1: Personal Details ---\ncy.get('[data-cy=\"input-first-name\"]').type('Sarah');\ncy.get('[data-cy=\"input-last-name\"]').type('Connor');\ncy.get('[data-cy=\"input-email\"]').type('sarah@example.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// --- STEP 2: Security Credentials ---\ncy.get('[data-cy=\"input-password\"]').type('Password123!');\ncy.get('[data-cy=\"input-confirm-password\"]').type('Password123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\n// --- STEP 3: Address ---\ncy.get('[data-cy=\"input-street1\"]').type('123 Main Street');\ncy.get('[data-cy=\"btn-next-3\"]').click();\n// --- STEP 4: Profile & Terms ---\ncy.get('[data-cy=\"checkbox-terms\"]').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// --- STEP 5: Review & Submit ---\n// Click the final submit button\ncy.get('[data-cy=\"btn-submit-final\"]').click();\n// DETECT THE ERROR:\n// Assert that the result box is visible and displays the failure message\ncy.get('[data-cy=\"api-result-box\"]').should('be.visible').and('have.class', 'failure').and('contain.text', 'Submission failed');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/submission_error.cy.js:40:13)",
+                "diff": null
+              },
+              "uuid": "be2d4195-f9c8-4fd3-a1aa-bd7be7cad53f",
+              "parentUUID": "4db20fc9-fa9d-4470-ab1c-eb33c1623c45",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "be2d4195-f9c8-4fd3-a1aa-bd7be7cad53f"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 6483,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true,
+        "reportPageTitle": "Assignment 1 - Cypress Test Report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

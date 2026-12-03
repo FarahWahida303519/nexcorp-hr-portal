@@ -1,0 +1,145 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T04:16:49.605Z",
+    "end": "2026-11-24T04:16:54.740Z",
+    "duration": 5135,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "603f4d99-a0d1-40ec-aa92-023368751909",
+      "title": "",
+      "fullFile": "cypress\\e2e\\field_types.cy.js",
+      "file": "cypress\\e2e\\field_types.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "685aa428-ecba-4d21-b399-a1e69cbaaf04",
+          "title": "Form fields: requiredness and data types",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "checks login fields and logs in with the seeded demo account",
+              "fullTitle": "Form fields: requiredness and data types checks login fields and logs in with the seeded demo account",
+              "timedOut": null,
+              "duration": 1315,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "visitPage('login.html');\nexpectType('#loginEmail', 'email');\nexpectType('#loginPassword', 'password');\ncy.get('#loginEmail').should('be.visible').and('not.have.attr', 'required');\ncy.get('#loginPassword').should('be.visible').and('not.have.attr', 'required');\n// This app validates login fields in JavaScript rather than HTML required attributes.\ncy.get('[data-cy=\"btn-login\"]').click();\ncy.get('[data-cy=\"login-message\"]').should('contain.text', 'Please enter both');\ncy.get('#loginEmail').type('hr.admin@nexcorp.com');\ncy.get('#loginPassword').type('AdminPassword123!');\ncy.get('[data-cy=\"btn-login\"]').click();\ncy.get('[data-cy=\"login-message\"]').should('contain.text', 'Credentials verified');\ncy.location('pathname').should('include', 'home.html');",
+              "err": {},
+              "uuid": "e77570ba-9129-4ba2-a6e4-174db8eeae59",
+              "parentUUID": "685aa428-ecba-4d21-b399-a1e69cbaaf04",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "checks signup fields, validation, and successful registration",
+              "fullTitle": "Form fields: requiredness and data types checks signup fields, validation, and successful registration",
+              "timedOut": null,
+              "duration": 1496,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "visitPage('signup.html');\nexpectType('#signupName', 'text');\nexpectType('#signupEmail', 'email');\nexpectType('#signupPassword', 'password');\nexpectType('#signupConfirm', 'password');\n['#signupName', '#signupEmail', '#signupPassword', '#signupConfirm'].forEach(field => {\n  cy.get(field).should('be.visible').and('not.have.attr', 'required');\n});\ncy.get('[data-cy=\"btn-signup\"]').click();\ncy.get('[data-cy=\"signup-message\"]').should('contain.text', 'Full name is required');\ncy.get('#signupName').type('Cypress User');\ncy.get('#signupEmail').type('cypress.user@example.com');\ncy.get('#signupPassword').type('SafePass123!');\ncy.get('#signupConfirm').type('SafePass123!');\ncy.get('[data-cy=\"btn-signup\"]').click();\ncy.get('[data-cy=\"signup-message\"]').should('contain.text', 'Account created successfully');\ncy.location('pathname').should('include', 'login.html');",
+              "err": {},
+              "uuid": "918e290a-cea9-46c1-9bee-21bdf1b039f7",
+              "parentUUID": "685aa428-ecba-4d21-b399-a1e69cbaaf04",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "checks field types on all five employee submission steps and submits valid data",
+              "fullTitle": "Form fields: requiredness and data types checks field types on all five employee submission steps and submits valid data",
+              "timedOut": null,
+              "duration": 2152,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', /\\/api\\/(v1\\/)?register$/, {\n  statusCode: 201,\n  body: {\n    message: 'Employee successfully registered!',\n    employeeId: 'EMP-CYPRESS-001'\n  }\n}).as('employeeRegistration');\nvisitPage('index.html');\n// Step 1: personal information\ncy.get('[data-cy=\"page-title-1\"]').should('be.visible');\nexpectType('#firstName', 'text');\nexpectType('#middleName', 'text');\nexpectType('#lastName', 'text');\nexpectType('#email', 'email');\nexpectType('#phone', 'tel');\nexpectType('#dob', 'date');\nexpectType('[data-cy=\"input-gender-male\"]', 'radio');\nexpectType('[data-cy=\"input-gender-female\"]', 'radio');\nexpectType('#nationalId', 'text');\n['#firstName', '#lastName', '#email'].forEach(field => {\n  cy.get(field).should('be.visible').and('not.have.attr', 'required');\n});\n// Requiredness is enforced by the app's JavaScript validation.\ncy.get('[data-cy=\"btn-next-1\"]').click();\ncy.get('[data-cy=\"btn-next-2\"]').click();\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('[data-cy=\"btn-next-4\"]').click();\ncy.get('[data-cy=\"btn-submit-final\"]').click();\ncy.get('[data-cy=\"api-result-box\"]').should('contain.text', 'Validation Error');\ncy.get('[data-cy=\"input-first-name\"]').type('Casey');\ncy.get('[data-cy=\"input-last-name\"]').type('Tester');\ncy.get('[data-cy=\"input-email\"]').type('casey.tester@example.com');\ncy.get('[data-cy=\"btn-next-1\"]').click();\n// Step 2: security\ncy.get('[data-cy=\"page-title-2\"]').should('be.visible');\nexpectType('#username', 'text');\nexpectType('#password', 'password');\nexpectType('#confirmPassword', 'password');\nexpectType('#securityAnswer', 'text');\nexpectType('#enable2FA', 'checkbox');\n['#password', '#confirmPassword'].forEach(field => {\n  cy.get(field).should('be.visible').and('not.have.attr', 'required');\n});\ncy.get('#password').type('SafePass123!');\ncy.get('#confirmPassword').type('SafePass123!');\ncy.get('[data-cy=\"btn-next-2\"]').click();\n// Step 3: address\ncy.get('[data-cy=\"page-title-3\"]').should('be.visible');\n['#street1', '#street2', '#city', '#state', '#postalCode'].forEach(field => expectType(field, 'text'));\ncy.get('[data-cy=\"btn-next-3\"]').click();\n// Step 4: employment and profile\ncy.get('[data-cy=\"page-title-4\"]').should('be.visible');\nexpectType('#occupation', 'text');\nexpectType('#company', 'text');\nexpectType('#experience', 'number');\nexpectType('#annualIncome', 'number');\nexpectType('#techSkillLevel', 'range');\nexpectType('#preferredTheme', 'hidden');\nexpectType('#terms', 'checkbox');\ncy.get('#occupation').type('Software Engineer');\ncy.get('#experience').clear().type('5');\ncy.get('#annualIncome').type('85000');\ncy.get('#terms').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\n// Step 5: review and submit\ncy.get('[data-cy=\"page-title-5\"]').should('be.visible');\ncy.get('[data-cy=\"btn-submit-final\"]').click();\ncy.wait('@employeeRegistration');\ncy.get('[data-cy=\"api-result-box\"]').should('be.visible').and('have.class', 'success').and('contain.text', 'Employee successfully registered');",
+              "err": {},
+              "uuid": "90c21942-ca87-4602-8d69-363f1e5ed036",
+              "parentUUID": "685aa428-ecba-4d21-b399-a1e69cbaaf04",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e77570ba-9129-4ba2-a6e4-174db8eeae59",
+            "918e290a-cea9-46c1-9bee-21bdf1b039f7",
+            "90c21942-ca87-4602-8d69-363f1e5ed036"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4963,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true,
+        "reportPageTitle": "Assignment 1 - Cypress Test Report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

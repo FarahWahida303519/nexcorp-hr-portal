@@ -82,6 +82,10 @@ if (regForm) {
         const bio = document.getElementById('bio') ? document.getElementById('bio').value.trim() : '';
         const terms = document.getElementById('terms').checked;
 
+        // Intentional seeded defects for the Role/Profile testing exercise.
+        // Profile values are submitted without content or range validation so
+        // Cypress can demonstrate the missing validation described in the report.
+
         // Validation Rules:
         // - Required fields must not be empty
         // - Names must not contain numbers
@@ -95,7 +99,10 @@ if (regForm) {
         toggleError('[data-cy="err-last-name"]', !isLastNameValid);
         toggleError('[data-cy="err-email"]', !isEmailValid);
         toggleError('[data-cy="err-confirm-password"]', !isPasswordValid);
-
+        // Clear profile errors; validation is intentionally absent in this exercise.
+        ['occupation', 'company', 'experience', 'annual-income', 'bio'].forEach((field) => {
+            toggleError(`[data-cy="err-${field}"]`, false);
+        });
         // Stop submission if validation fails and redirect user back to problem step
         if (!isFirstNameValid || !isLastNameValid || !isEmailValid || !isPasswordValid || !terms) {
             if (statusMsg) {

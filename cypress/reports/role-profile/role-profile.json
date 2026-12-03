@@ -1,0 +1,301 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 10,
+    "passes": 5,
+    "pending": 0,
+    "failures": 5,
+    "start": "2026-12-03T17:16:15.553Z",
+    "end": "2026-12-03T17:16:49.888Z",
+    "duration": 34335,
+    "testsRegistered": 10,
+    "passPercent": 50,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2307b846-63cc-4fed-87db-b0ee407f9ca0",
+      "title": "",
+      "fullFile": "cypress\\e2e\\role_profile_errors.cy.js",
+      "file": "cypress\\e2e\\role_profile_errors.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "46053533-e7f7-4f49-8897-e75e052c6855",
+          "title": "Employee Registration — Role and Profile module",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC-M4-001-VALID: should accept valid occupation",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-001-VALID: should accept valid occupation",
+              "timedOut": null,
+              "duration": 2038,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(`#${field}`).clear().type(valid);\nreview();\nif (field === 'occupation') cy.get('#summaryOccupation').should('have.text', valid);\n// Verify values survive Review -> Edit -> Review navigation.\ncy.contains('button', 'Edit Details').click();\ncy.get(`#${field}`).should('have.value', valid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'success').and('contain.text', 'EMP-TEST');\ncy.then(() => {\n  expect(requests.length).to.be.greaterThan(0);\n  requests.forEach(body => expect(body[field]).to.equal(valid));\n});",
+              "err": {},
+              "uuid": "48e8232f-1a1f-46c1-a840-871046c62a0a",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-001-INVALID: should reject occupation with \"123@!#\"",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-001-INVALID: should reject occupation with \"123@!#\"",
+              "timedOut": null,
+              "duration": 8465,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Number controls may discard salary letters, leaving blank input.\n// The report expects validation feedback and blocked submission after this attempt.\ncy.get(`#${field}`).clear().type(invalid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Validation Error');\ncy.get(`[data-cy=\"${error}\"]`).should('be.visible');\ncy.then(() => expect(requests, 'invalid data must not be submitted').to.have.length(0));",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/role_profile_errors.cy.js:60:43)",
+                "diff": null
+              },
+              "uuid": "f3cf3dac-a3d1-40e3-9429-c9f865b89aa1",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-002-VALID: should accept valid company",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-002-VALID: should accept valid company",
+              "timedOut": null,
+              "duration": 730,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(`#${field}`).clear().type(valid);\nreview();\nif (field === 'occupation') cy.get('#summaryOccupation').should('have.text', valid);\n// Verify values survive Review -> Edit -> Review navigation.\ncy.contains('button', 'Edit Details').click();\ncy.get(`#${field}`).should('have.value', valid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'success').and('contain.text', 'EMP-TEST');\ncy.then(() => {\n  expect(requests.length).to.be.greaterThan(0);\n  requests.forEach(body => expect(body[field]).to.equal(valid));\n});",
+              "err": {},
+              "uuid": "1ed7c660-2309-44a7-a27b-836c60eed4ee",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-002-INVALID: should reject company with \"123@!#\"",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-002-INVALID: should reject company with \"123@!#\"",
+              "timedOut": null,
+              "duration": 4689,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Number controls may discard salary letters, leaving blank input.\n// The report expects validation feedback and blocked submission after this attempt.\ncy.get(`#${field}`).clear().type(invalid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Validation Error');\ncy.get(`[data-cy=\"${error}\"]`).should('be.visible');\ncy.then(() => expect(requests, 'invalid data must not be submitted').to.have.length(0));",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/role_profile_errors.cy.js:60:43)",
+                "diff": null
+              },
+              "uuid": "8b519ea4-3d52-48b2-8726-1b49d47d0395",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-003-VALID: should accept valid experience",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-003-VALID: should accept valid experience",
+              "timedOut": null,
+              "duration": 676,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(`#${field}`).clear().type(valid);\nreview();\nif (field === 'occupation') cy.get('#summaryOccupation').should('have.text', valid);\n// Verify values survive Review -> Edit -> Review navigation.\ncy.contains('button', 'Edit Details').click();\ncy.get(`#${field}`).should('have.value', valid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'success').and('contain.text', 'EMP-TEST');\ncy.then(() => {\n  expect(requests.length).to.be.greaterThan(0);\n  requests.forEach(body => expect(body[field]).to.equal(valid));\n});",
+              "err": {},
+              "uuid": "26af6ea1-0092-415b-b968-b4693fb80d19",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-003-INVALID: should reject experience with \"-5\"",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-003-INVALID: should reject experience with \"-5\"",
+              "timedOut": null,
+              "duration": 4764,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Number controls may discard salary letters, leaving blank input.\n// The report expects validation feedback and blocked submission after this attempt.\ncy.get(`#${field}`).clear().type(invalid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Validation Error');\ncy.get(`[data-cy=\"${error}\"]`).should('be.visible');\ncy.then(() => expect(requests, 'invalid data must not be submitted').to.have.length(0));",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/role_profile_errors.cy.js:60:43)",
+                "diff": null
+              },
+              "uuid": "da900a24-1205-4320-8649-361f68669afc",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-004-VALID: should accept valid annualIncome",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-004-VALID: should accept valid annualIncome",
+              "timedOut": null,
+              "duration": 758,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(`#${field}`).clear().type(valid);\nreview();\nif (field === 'occupation') cy.get('#summaryOccupation').should('have.text', valid);\n// Verify values survive Review -> Edit -> Review navigation.\ncy.contains('button', 'Edit Details').click();\ncy.get(`#${field}`).should('have.value', valid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'success').and('contain.text', 'EMP-TEST');\ncy.then(() => {\n  expect(requests.length).to.be.greaterThan(0);\n  requests.forEach(body => expect(body[field]).to.equal(valid));\n});",
+              "err": {},
+              "uuid": "a4f0c74e-ab2a-4d6e-8bd0-3447cdbb6d63",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-004-INVALID: should reject annualIncome with \"Five Thousand\"",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-004-INVALID: should reject annualIncome with \"Five Thousand\"",
+              "timedOut": null,
+              "duration": 4707,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Number controls may discard salary letters, leaving blank input.\n// The report expects validation feedback and blocked submission after this attempt.\ncy.get(`#${field}`).clear().type(invalid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Validation Error');\ncy.get(`[data-cy=\"${error}\"]`).should('be.visible');\ncy.then(() => expect(requests, 'invalid data must not be submitted').to.have.length(0));",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/role_profile_errors.cy.js:60:43)",
+                "diff": null
+              },
+              "uuid": "9aa0c97c-385a-48a3-b690-01925e6a8cc8",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-005-VALID: should accept valid bio",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-005-VALID: should accept valid bio",
+              "timedOut": null,
+              "duration": 719,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(`#${field}`).clear().type(valid);\nreview();\nif (field === 'occupation') cy.get('#summaryOccupation').should('have.text', valid);\n// Verify values survive Review -> Edit -> Review navigation.\ncy.contains('button', 'Edit Details').click();\ncy.get(`#${field}`).should('have.value', valid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'success').and('contain.text', 'EMP-TEST');\ncy.then(() => {\n  expect(requests.length).to.be.greaterThan(0);\n  requests.forEach(body => expect(body[field]).to.equal(valid));\n});",
+              "err": {},
+              "uuid": "15be7202-38ce-460c-aee7-92e55fafb156",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-005-INVALID: should reject bio with \"!@#$%^\"",
+              "fullTitle": "Employee Registration — Role and Profile module TC-M4-005-INVALID: should reject bio with \"!@#$%^\"",
+              "timedOut": null,
+              "duration": 4740,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// Number controls may discard salary letters, leaving blank input.\n// The report expects validation feedback and blocked submission after this attempt.\ncy.get(`#${field}`).clear().type(invalid);\nreview();\nsubmit();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Validation Error');\ncy.get(`[data-cy=\"${error}\"]`).should('be.visible');\ncy.then(() => expect(requests, 'invalid data must not be submitted').to.have.length(0));",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/role_profile_errors.cy.js:60:43)",
+                "diff": null
+              },
+              "uuid": "99a58405-5781-4f35-bd60-dfd3e8c4b7cd",
+              "parentUUID": "46053533-e7f7-4f49-8897-e75e052c6855",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "48e8232f-1a1f-46c1-a840-871046c62a0a",
+            "1ed7c660-2309-44a7-a27b-836c60eed4ee",
+            "26af6ea1-0092-415b-b968-b4693fb80d19",
+            "a4f0c74e-ab2a-4d6e-8bd0-3447cdbb6d63",
+            "15be7202-38ce-460c-aee7-92e55fafb156"
+          ],
+          "failures": [
+            "f3cf3dac-a3d1-40e3-9429-c9f865b89aa1",
+            "8b519ea4-3d52-48b2-8726-1b49d47d0395",
+            "da900a24-1205-4320-8649-361f68669afc",
+            "9aa0c97c-385a-48a3-b690-01925e6a8cc8",
+            "99a58405-5781-4f35-bd60-dfd3e8c4b7cd"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 32286,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "role-profile",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/role-profile",
+        "overwrite": true,
+        "html": true,
+        "json": true,
+        "charts": true,
+        "reportPageTitle": "Role and Profile Test Report",
+        "reportFilename": "role-profile",
+        "reportTitle": "Role and Profile Validation Results"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -6,7 +6,8 @@
   "scripts": {
     "test": "cypress run",
     "cypress:open": "cypress open",
-    "test:report": "cypress run --spec \"cypress/e2e/error_detection.cy.js\""
+    "test:report": "cypress run --spec \"cypress/e2e/error_detection.cy.js\"",
+    "test:profile:report": "cypress run --spec \"cypress/e2e/role_profile_errors.cy.js\" --reporter mochawesome --reporter-options \"reportDir=cypress/reports/role-profile,reportFilename=role-profile,overwrite=true,html=true,json=true,charts=true,reportTitle=Role and Profile Validation Results,reportPageTitle=Role and Profile Test Report\""
   },
   "keywords": [],
   "author": "",
@@ -18,7 +19,7 @@
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
-    "cypress": "^16.1.0",
+    "cypress": "^16.3.0",
     "mochawesome": "^8.1.1",
     "mochawesome-merge": "^5.1.1",
     "mochawesome-report-generator": "^6.3.2",

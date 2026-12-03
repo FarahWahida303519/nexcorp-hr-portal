@@ -1,7 +1,7 @@
 const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
-    projectId: 'fr29j7',
+    projectId: 'din1bh',
     reporter: 'mochawesome',
     reporterOptions: {
         reportDir: 'cypress/reports',
@@ -13,7 +13,8 @@ module.exports = defineConfig({
     },
     e2e: {
         setupNodeEvents(on, config) {
-            // implement node event listeners here
+            const { printMember4Results } = require('./cypress/member4-terminal-report');
+            on('after:spec', (spec, results) => printMember4Results(spec, results));
         },
     },
     component: {

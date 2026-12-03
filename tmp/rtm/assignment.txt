@@ -1,0 +1,4477 @@
+PAGE 1
+ 
+STTPK2023  
+SOFTWARE  TESTING  
+SESSION  I  2026/2027   
+PROPOSAL  :  
+NEXCORP  HR  EMPLOYEE  
+REGISTRATION
+ 
+AND
+ 
+MANAGEMENT
+ 
+PORTAL
+ 
+ 
+PREPARED  FOR:  
+          PROF.  MADYA  DR  HASLINA  BINTI  MOHD         
+        PREPARED  BY:  
+NAME  NO.  MATRIC  
+FARAH  WAHIDA  BINTI  AHMAD  FAIZU  303519  
+NURUL  SYAZWANI  BINTI  ZAINI  303687  
+NURSYASYA  AINA  BINTI  ANUAR  307825  
+USWATUL  HASANAH  BINTI  MATHALI  307874   
+ 
+PAGE 2
+ Contents  
+ 
+1   Introduction  4 
+1.1   System  Overview  4 1.2   Purpose  of  the  System  5 1.3   System  Users  6 1.4   Major  Functions  of  the  System  6 1.5   Testing  Context  8 2   Problem  Statement  9 
+3   Objective  11 
+3.1   Main  Objective  11 3.2   Specific  Objectives  11 4   Test  Plan  13 
+4.1  Test  Plan  Identifier  13 4.2  Introduction  14 4.2.1  Purpose  14 4.2.2  Testing  Objectives  14 4.2.3  Scope  14 4.2.4  Release  and  Testing  Context  15 4.3  Test  Items  15 4.4   Features  to  be  Tested  18 4.5  Features  Not  to  be  Tested  20 4.6  Testing  Approach  21 4.6.1  Overall  Strategy  21 4.6.2  Testing  Levels  and  Types  21 4.6.4  Automation  and  Tools  23 4.6.5  Test  Data  24 4.6.6  Metrics  25 
+2   
+PAGE 3
+4.7  Pass/Fail  Criteria  26 4.7.1  Test  Case  Criteria  26 4.7.2  Overall  Test  Completion  Criteria  27 4.8  Suspension  and  Resumption  Criteria  28 4.8.1  Suspension  Criteria  28 4.8.2  Resumption  Criteria  28 4.9  Environmental  Needs  29 4.9.1  Hardware  29 4.9.2  Software  Configuration  29 4.9.3  Test  Environment  Configuration  30 4.10   Responsibilities  And  Schedule  31 4.10.1  Responsibilities  31 4.10.2   Test  Deliverables  34 4.10.2  Schedule  35 5  Conclusion  41 
+ 
+ 
+3   
+PAGE 4
+1   Introduction  
+1.1   System  Overview  
+  
+The  system  being  tested  is   NexCorp  HR  Employee  Registration  And  Management  
+Portal
+ 
+which
+ 
+it
+ 
+is
+ 
+a
+ 
+web-based
+ 
+Human
+ 
+Resources
+ 
+(HR)
+ 
+information
+ 
+system
+ 
+that
+ 
+are
+ 
+developed
+ 
+to
+ 
+digitize
+ 
+and
+ 
+automate
+ 
+the
+ 
+employee
+ 
+registration
+ 
+and
+ 
+onboarding
+ 
+process
+ 
+within
+ 
+NexCorp
+ 
+Corporation.
+ 
+The
+ 
+system
+ 
+is
+ 
+designed
+ 
+to
+ 
+replace
+ 
+a
+ 
+manual
+ 
+and
+ 
+paper-based
+ 
+employee
+ 
+registration
+ 
+workflow
+ 
+with
+ 
+a
+ 
+centralized
+ 
+digital
+ 
+platform
+ 
+that
+ 
+allows
+ 
+HR
+ 
+personnel
+ 
+to
+ 
+register,
+ 
+manage
+ 
+and
+ 
+monitor
+ 
+employee
+ 
+information
+ 
+efficiently.
+ 
+This  web  based  system  uses  HTML,  CSS  and  JavaScript  as  frontend,  a  Node.js  and  
+Express.js
+ 
+as
+ 
+backend
+ 
+and
+ 
+a
+ 
+SQLite
+ 
+relational
+ 
+database
+ 
+for
+ 
+persistent
+ 
+employee
+ 
+data
+ 
+storage.
+ 
+The
+ 
+system
+ 
+is
+ 
+accessed
+ 
+through
+ 
+a
+ 
+standard
+ 
+web
+ 
+browser
+ 
+and
+ 
+operates
+ 
+in
+ 
+a
+ 
+local
+ 
+development
+ 
+environment.
+ 
+ 
+The  system  provides  an  integrated  employee  management  process  beginning  with  HR  
+staff
+ 
+authentication,
+ 
+followed
+ 
+by
+ 
+employee
+ 
+information
+ 
+entry
+ 
+through
+ 
+a
+ 
+structured
+ 
+five-step
+ 
+registration
+ 
+form,
+ 
+data
+ 
+submission
+ 
+to
+ 
+the
+ 
+backend,
+ 
+persistent
+ 
+database
+ 
+storage
+ 
+and
+ 
+employee
+ 
+record
+ 
+management
+ 
+through
+ 
+the
+ 
+Employee
+ 
+Directory.
+ 
+It
+ 
+also
+ 
+provides
+ 
+an
+ 
+HR
+ 
+dashboard
+ 
+that
+ 
+presents
+ 
+an
+ 
+overview
+ 
+of
+ 
+employee
+ 
+registration
+ 
+statistics
+ 
+and
+ 
+recent
+ 
+registrations.
+ 
+ 
+ 
+ 4   
+PAGE 5
+1.2   Purpose  of  the  System   
+The  primary  purpose  of  the  NexCorp  HR  Employee  Registration  And  Management  
+Portal
+ 
+is
+ 
+to
+ 
+provide
+ 
+Human
+ 
+Resources
+ 
+(HR)
+ 
+staff
+ 
+with
+ 
+a
+ 
+standardized,
+ 
+validated
+ 
+and
+ 
+efficient
+ 
+digital
+ 
+platform
+ 
+to:
+ 
+1.  Register  new  employees  through  a  structured  5-step  online  form  that  captures  
+more
+ 
+than
+ 
+20
+ 
+data
+ 
+fields
+ 
+including
+ 
+personal
+ 
+information,
+ 
+security
+ 
+credentials,
+ 
+residential
+ 
+address,
+ 
+employment
+ 
+profile
+ 
+and
+ 
+terms
+ 
+acceptance.
+ 2.  Authenticate  HR  personnel  through  a  secure  login  system  that  verifies  corporate  
+email
+ 
+and
+ 
+password
+ 
+credentials
+ 
+before
+ 
+granting
+ 
+access
+ 
+to
+ 
+sensitive
+ 
+employee
+ 
+data.
+ 3.  Store  employee  records  persistently  in  a  SQLite  database  by  assigning  each  
+employee
+ 
+a
+ 
+unique
+ 
+system-generated
+ 
+ID.
+ 4.  Display  and  manage  employee  records  through  a  searchable  and  filterable  
+Employee
+ 
+Directory,
+ 
+where
+ 
+HR
+ 
+staff
+ 
+can
+ 
+view
+ 
+employee
+ 
+records.
+ 5.  Provide  a  real-time  HR  dashboard  on  the  Home  page  showing  live  statistics  
+including
+ 
+total
+ 
+registered
+ 
+employees,
+ 
+active
+ 
+count,
+ 
+inactive
+ 
+counts
+ 
+and
+ 
+recent
+ 
+registrations.
+ 
+ 
+ 
+5   
+PAGE 6
+1.3   System  Users 
+The  primary  and  only  direct  user  of  the  NexCorp  HR  Employee  Registration  And  
+Management
+ 
+Portal
+ 
+is
+ 
+the
+ 
+HR
+ 
+Staff.
+ 
+HR
+ 
+staff
+ 
+are
+ 
+responsible
+ 
+for
+ 
+registering
+ 
+new
+ 
+employees,
+ 
+entering
+ 
+and
+ 
+reviewing
+ 
+employee
+ 
+information,
+ 
+managing
+ 
+employee
+ 
+records
+ 
+and
+ 
+monitoring
+ 
+employee
+ 
+registration
+ 
+information
+ 
+through
+ 
+the
+ 
+system.
+  
+ 
+ 
+1.4   Major  Functions  of  the  System   
+The  NexCorp  HR  Employee  Registration  And  Management  Portal  mainly  supports  the  
+employee
+ 
+registration
+ 
+process
+ 
+carried
+ 
+out
+ 
+by
+ 
+HR
+ 
+staff.
+ 
+The
+ 
+major
+ 
+functions
+ 
+currently
+ 
+provided
+ 
+by
+ 
+the
+ 
+system
+ 
+include
+ 
+access
+ 
+control,
+ 
+multi-step
+ 
+employee
+ 
+registration,
+ 
+form
+ 
+navigation,
+ 
+input
+ 
+validation,
+ 
+employee
+ 
+information
+ 
+review
+ 
+and
+ 
+employee
+ 
+data
+ 
+submission.
+ 
+The  main  function  of  the  system  is  employee  registration.  HR  staff  enter  information  
+about
+ 
+a
+ 
+newly
+ 
+hired
+ 
+employee
+ 
+through
+ 
+a
+ 
+structured
+ 
+five-step
+ 
+online
+ 
+form.
+ 
+The
+ 
+five
+ 
+registration
+ 
+steps
+ 
+are:
+ 
+1.  Personal  Information  2.  Account  Credentials  3.  Address  Details  4.  Employment  and  Professional  Profile  5.  Review  and  Submit  
+The  registration  form  captures  more  than  20  data  fields  related  to  the  employee.  Before  
+the
+ 
+registration
+ 
+can
+ 
+be
+ 
+submitted,
+ 
+the
+ 
+system
+ 
+checks
+ 
+whether
+ 
+important
+ 
+required
+ 
+6   
+PAGE 7
+information  has  been  entered  correctly.  The  first  name  and  last  name  must  not  be  empty.  
+The
+ 
+email
+ 
+address
+ 
+must
+ 
+contain
+ 
+an
+ 
+@
+ 
+symbol,
+ 
+while
+ 
+the
+ 
+password
+ 
+and
+ 
+confirmation
+ 
+password
+ 
+must
+ 
+match
+ 
+and
+ 
+must
+ 
+not
+ 
+be
+ 
+empty.
+ 
+The
+ 
+Terms
+ 
+and
+ 
+Conditions
+ 
+must
+ 
+also
+ 
+be
+ 
+accepted.
+ 
+If  validation  fails,  the  registration  process  is  stopped  and  an  error  message  is  displayed.  
+The
+ 
+system
+ 
+then
+ 
+redirects
+ 
+the
+ 
+HR
+ 
+staff
+ 
+member
+ 
+to
+ 
+the
+ 
+registration
+ 
+step
+ 
+containing
+ 
+the
+ 
+incorrect
+ 
+or
+ 
+missing
+ 
+information.
+ 
+For
+ 
+example,
+ 
+errors
+ 
+involving
+ 
+the
+ 
+employee's
+ 
+name
+ 
+or
+ 
+email
+ 
+redirect
+ 
+the
+ 
+user
+ 
+to
+ 
+the
+ 
+Personal
+ 
+Information
+ 
+step,
+ 
+while
+ 
+password
+ 
+errors
+ 
+redirect
+ 
+the
+ 
+user
+ 
+to
+ 
+the
+ 
+Account
+ 
+Credentials
+ 
+step.
+ 
+After  all  required  validation  rules  are  satisfied,  the  system  creates  a  JSON  object  
+containing
+ 
+the
+ 
+employee
+ 
+information
+ 
+and
+ 
+sends
+ 
+it
+ 
+to
+ 
+the
+ 
+backend
+ 
+through
+ 
+a
+ 
+POST
+ 
+request
+ 
+to
+ 
+the
+ 
+/api/register
+ 
+endpoint.
+ 
+If  the  registration  is  successfully  processed,  the  system  displays  a  success  message  
+together
+ 
+with
+ 
+the
+ 
+user
+ 
+ID
+ 
+returned
+ 
+by
+ 
+the
+ 
+backend.
+ 
+If
+ 
+an
+ 
+error
+ 
+occurs
+ 
+during
+ 
+submission,
+ 
+the
+ 
+system
+ 
+displays
+ 
+an
+ 
+appropriate
+ 
+failure
+ 
+message.Overall,
+ 
+the
+ 
+system
+ 
+supports
+ 
+HR
+ 
+staff
+ 
+by
+ 
+providing
+ 
+a
+ 
+more
+ 
+structured,
+ 
+validated
+ 
+and
+ 
+organized
+ 
+approach
+ 
+to
+ 
+entering,
+ 
+reviewing
+ 
+and
+ 
+submitting
+ 
+new
+ 
+employee
+ 
+information.
+ 
+ 
+ 
+ 
+ 
+7   
+PAGE 8
+1.5   Testing  Context   
+The  NexCorp  HR  Employee  Registration  And  Management  Portal  will  be  tested  to  
+ensure
+ 
+that
+ 
+the
+ 
+system
+ 
+functions
+ 
+correctly,
+ 
+reliably
+ 
+and
+ 
+according
+ 
+to
+ 
+its
+ 
+intended
+ 
+requirements
+ 
+before
+ 
+it
+ 
+is
+ 
+considered
+ 
+ready
+ 
+for
+ 
+use.
+ 
+Testing
+ 
+will
+ 
+focus
+ 
+on
+ 
+the
+ 
+main
+ 
+functions
+ 
+used
+ 
+by
+ 
+HR
+ 
+Staff,
+ 
+including
+ 
+HR
+ 
+authentication,
+ 
+the
+ 
+five-step
+ 
+employee
+ 
+registration
+ 
+form,
+ 
+input
+ 
+validation,
+ 
+employee
+ 
+data
+ 
+submission,
+ 
+database
+ 
+storage,
+ 
+Employee
+ 
+Directory,
+ 
+employee
+ 
+searching
+ 
+and
+ 
+viewing,
+ 
+HR
+ 
+Dashboard
+ 
+statistics,
+ 
+and
+ 
+employee
+ 
+offboarding.
+ 
+ 
+ 
+Both  valid  and  invalid  input  scenarios  will  be  tested  to  identify  functional  errors,  
+validation
+ 
+problems
+ 
+and
+ 
+unexpected
+ 
+system
+ 
+behaviour.
+ 
+The
+ 
+testing
+ 
+will
+ 
+be
+ 
+conducted
+ 
+in
+ 
+a
+ 
+local
+ 
+development
+ 
+environment
+ 
+using
+ 
+Google
+ 
+Chrome,
+ 
+with
+ 
+the
+ 
+frontend
+ 
+developed
+ 
+using
+ 
+HTML,
+ 
+CSS
+ 
+and
+ 
+JavaScript,
+ 
+the
+ 
+backend
+ 
+using
+ 
+Node.js
+ 
+and
+ 
+Express.js,
+ 
+and
+ 
+SQLite
+ 
+used
+ 
+for
+ 
+persistent
+ 
+data
+ 
+storage.
+ 
+Cypress
+ 
+will
+ 
+be
+ 
+used
+ 
+as
+ 
+the
+ 
+main
+ 
+automated
+ 
+testing
+ 
+tool
+ 
+to
+ 
+perform
+ 
+End-to-End
+ 
+(E2E)
+ 
+testing
+ 
+by
+ 
+simulating
+ 
+actual
+ 
+HR
+ 
+Staff
+ 
+interactions
+ 
+with
+ 
+the
+ 
+system.
+ 
+ 
+ 
+The  testing  will  also  include  positive  and  negative  test  scenarios  to  verify  that  the  
+system
+ 
+produces
+ 
+the
+ 
+expected
+ 
+results
+ 
+when
+ 
+users
+ 
+provide
+ 
+correct
+ 
+or
+ 
+incorrect
+ 
+information.
+ 
+The
+ 
+testing
+ 
+process
+ 
+aims
+ 
+to
+ 
+identify
+ 
+defects
+ 
+and
+ 
+ensure
+ 
+that
+ 
+the
+ 
+system's
+ 
+critical
+ 
+HR
+ 
+functions
+ 
+operate
+ 
+correctly
+ 
+and
+ 
+consistently.
+ 
+ 
+ 
+8   
+PAGE 9
+2   Problem  Statement  
+ 
+The  employee  registration  and  information  management  process  can  become  difficult  
+for
+ 
+HR
+ 
+Staff
+ 
+when
+ 
+employee
+ 
+information
+ 
+is
+ 
+handled
+ 
+through
+ 
+manual
+ 
+or
+ 
+unstructured
+ 
+procedures.
+ 
+HR
+ 
+Staff
+ 
+are
+ 
+required
+ 
+to
+ 
+collect
+ 
+and
+ 
+record
+ 
+a
+ 
+large
+ 
+amount
+ 
+of
+ 
+information
+ 
+from
+ 
+newly
+ 
+hired
+ 
+employees,
+ 
+including
+ 
+personal,
+ 
+contact,
+ 
+address
+ 
+and
+ 
+employment
+ 
+details.
+ 
+Without
+ 
+a
+ 
+centralized
+ 
+system,
+ 
+managing
+ 
+these
+ 
+records
+ 
+can
+ 
+become
+ 
+time-consuming
+ 
+and
+ 
+difficult
+ 
+to
+ 
+organize,
+ 
+particularly
+ 
+when
+ 
+the
+ 
+number
+ 
+of
+ 
+employees
+ 
+increases.
+ 
+One  of  the  main  problems  is  when  there  is  a  risk  of  incomplete  or  inaccurate  employee  
+information
+ 
+during
+ 
+the
+ 
+registration
+ 
+process.
+ 
+HR
+ 
+Staff
+ 
+need
+ 
+to
+ 
+enter
+ 
+multiple
+ 
+types
+ 
+of
+ 
+employee
+ 
+information
+ 
+and
+ 
+manual
+ 
+data
+ 
+entry
+ 
+can
+ 
+result
+ 
+in
+ 
+missing
+ 
+fields,
+ 
+incorrect
+ 
+information,
+ 
+or
+ 
+inconsistent
+ 
+records.
+ 
+These
+ 
+errors
+ 
+can
+ 
+affect
+ 
+the
+ 
+quality
+ 
+and
+ 
+reliability
+ 
+of
+ 
+employee
+ 
+records
+ 
+and
+ 
+may
+ 
+require
+ 
+HR
+ 
+Staff
+ 
+to
+ 
+spend
+ 
+additional
+ 
+time
+ 
+checking
+ 
+and
+ 
+correcting
+ 
+the
+ 
+information.
+ 
+Another  problem  is  the  difficulty  of  retrieving  and  managing  employee  records.  When  
+employee
+ 
+information
+ 
+is
+ 
+not
+ 
+organized
+ 
+in
+ 
+a
+ 
+centralized
+ 
+platform,
+ 
+HR
+ 
+Staff
+ 
+may
+ 
+require
+ 
+more
+ 
+time
+ 
+to
+ 
+locate
+ 
+specific
+ 
+employee
+ 
+information
+ 
+when
+ 
+it
+ 
+is
+ 
+needed.
+ 
+This
+ 
+can
+ 
+reduce
+ 
+the
+ 
+efficiency
+ 
+of
+ 
+HR
+ 
+administrative
+ 
+activities
+ 
+and
+ 
+make
+ 
+employee
+ 
+record
+ 
+management
+ 
+more
+ 
+difficult.
+ 
+The  lack  of  an  integrated  system  can  also  make  it  difficult  for  HR  Staff  to  monitor  
+employee
+ 
+registration
+ 
+activities
+ 
+and
+ 
+employee
+ 
+records
+ 
+efficiently.
+ 
+HR
+ 
+Staff
+ 
+may
+ 
+not
+ 
+have
+ 
+a
+ 
+convenient
+ 
+overview
+ 
+of
+ 
+the
+ 
+total
+ 
+number
+ 
+of
+ 
+employees,
+ 
+employee
+ 
+status,
+ 
+and
+ 
+recent
+ 
+registrations.
+ 
+This
+ 
+limits
+ 
+the
+ 
+ability
+ 
+to
+ 
+monitor
+ 
+employee
+ 
+information
+ 
+through
+ 
+a
+ 9   
+PAGE 10
+single  platform.  
+These  problems  primarily  affect  HR  Staff,  who  are  responsible  for  registering,  
+maintaining,
+ 
+retrieving,
+ 
+and
+ 
+managing
+ 
+employee
+ 
+information.
+ 
+The
+ 
+consequences
+ 
+include
+ 
+increased
+ 
+administrative
+ 
+workload,
+ 
+inefficient
+ 
+employee
+ 
+record
+ 
+retrieval,
+ 
+a
+ 
+higher
+ 
+risk
+ 
+of
+ 
+inaccurate
+ 
+or
+ 
+incomplete
+ 
+information,
+ 
+and
+ 
+difficulties
+ 
+in
+ 
+monitoring
+ 
+employee
+ 
+records.
+ 
+Therefore,
+ 
+a
+ 
+centralized
+ 
+HR
+ 
+Employee
+ 
+Registration
+ 
+And
+ 
+Management
+ 
+Portal
+ 
+is
+ 
+required
+ 
+to
+ 
+provide
+ 
+HR
+ 
+Staff
+ 
+with
+ 
+a
+ 
+more
+ 
+organized
+ 
+and
+ 
+efficient
+ 
+way
+ 
+to
+ 
+register
+ 
+and
+ 
+manage
+ 
+employee
+ 
+information.
+ 
+ 
+ 
+ 
+ 
+10   
+PAGE 11
+3   Objective   
+ 
+3.1   Main  Objective   
+ The  main  objective  of  this  project  is  to  design  and  implement  a  thorough  automated  
+End-to-End
+ 
+(E2E)
+ 
+test
+ 
+suite
+ 
+using
+ 
+Cypress
+ 
+v16.1.0
+ 
+for
+ 
+the
+ 
+NexCorp
+ 
+HR
+ 
+Employee
+ 
+Registration
+ 
+And
+ 
+Management
+ 
+Portal.
+ 
+The
+ 
+testing
+ 
+aims
+ 
+is
+ 
+to
+ 
+systematically
+ 
+detect
+ 
+and
+ 
+to
+ 
+record
+ 
+existing
+ 
+defects
+ 
+in
+ 
+input
+ 
+validation,
+ 
+authentication
+ 
+and
+ 
+session
+ 
+management,
+ 
+and
+ 
+network
+ 
+error
+ 
+handling,
+ 
+while
+ 
+verifying
+ 
+through
+ 
+measurable
+ 
+automated
+ 
+test
+ 
+assertions
+ 
+that
+ 
+the
+ 
+system's
+ 
+five-step
+ 
+employee
+ 
+registration
+ 
+process,
+ 
+login
+ 
+module,
+ 
+and
+ 
+API
+ 
+submission
+ 
+process
+ 
+operate
+ 
+correctly
+ 
+and
+ 
+reliably
+ 
+according
+ 
+to
+ 
+the
+ 
+portal's
+ 
+functional
+ 
+specifications.
+ 
+   
+3.2   Specific  Objectives   
+ i.   To  verify  the  input  validation  of  the  NexCorp  HR  Employee  Registration  
+Form
+ 
+by
+ 
+developing
+ 
+and
+ 
+executing
+ 
+Cypress
+ 
+automated
+ 
+test
+ 
+cases.
+  ii.  To  validate  the  authentication  and  access  control  of  the  NexCorp  HR  Portal  
+for
+ 
+ensuring
+ 
+that
+ 
+unauthorized
+ 
+access
+ 
+is
+ 
+denied
+ 
+and
+ 
+authorized
+ 
+HR
+ 
+Staff
+ 
+can
+ 
+access
+ 
+protected
+ 
+pages
+ 
+successfully.
+ 
+  iii.  To  evaluate  the  network  error  handling  of  the  NexCorp  HR  Portal  by  
+11   
+PAGE 12
+executing  a  Cypress  automated  test  case  that  simulates  a  network  failure  during  
+employee
+ 
+form
+ 
+submission
+ 
+and
+ 
+verifies
+ 
+that
+ 
+the
+ 
+system
+ 
+displays
+ 
+the
+ 
+appropriate
+ 
+submission
+ 
+failure
+ 
+message
+ 
+and
+ 
+visual
+ 
+error
+ 
+indication.
+ 
+                         
+12   
+PAGE 13
+4   Test  Plan   
+4.1  Test  Plan  Identifier  
+ The  unique  identifier  for  this  test  plan  is  NEXCORP-TP-001.  It  identifies  the  
+system-level
+ 
+End-to-End
+ 
+test
+ 
+plan
+ 
+for
+ 
+the
+ 
+NexCorp
+ 
+HR
+ 
+Employee
+ 
+Registration
+ 
+And
+ 
+Management
+ 
+Portal.
+ 
+  
+Identification  Field   Value   
+Test  Plan  ID   NEXCORP-TP-001   
+Project/System   NexCorp  HR  Employee  Registration  And  Management  Portal   
+Test  Level   System  /  End-to-End   
+Release   v1.0.0   
+Document  Version   1.0   
+Primary  Tool   Cypress  v16.1.0   
+Test  Environment   Localhost:3000   
+Test  Owner   Testing  Team  /  Student  Project  Team   
+ 
+13   
+PAGE 14
+4.2  Introduction  
+  
+4.2.1  Purpose  
+ The  purpose  of  this  test  plan  is  to  define  the  scope,  objectives,  approach,  resources,  
+environment,
+ 
+criteria
+ 
+and
+ 
+schedule
+ 
+for
+ 
+testing
+ 
+the
+ 
+NexCorp
+ 
+HR
+ 
+Employee
+ 
+Registration
+ 
+And
+ 
+Management
+ 
+Portal.
+ 
+The
+ 
+plan
+ 
+provides
+ 
+a
+ 
+systematic
+ 
+basis
+ 
+for
+ 
+verifying
+ 
+that
+ 
+the
+ 
+portal's
+ 
+critical
+ 
+user-facing
+ 
+workflows
+ 
+and
+ 
+API
+ 
+interactions
+ 
+behave
+ 
+according
+ 
+to
+ 
+the
+ 
+stated
+ 
+functional
+ 
+requirements.
+  
+4.2.2  Testing  Objectives  
+ 
+1.  To  verify  the  functionality  of  the  five-step  employee  registration  process  and  its  
+input
+ 
+validation.
+ 
+ 2.  To  verify  the  authentication  and  access  control  of  the  NexCorp  HR  Portal.   3.  To  evaluate  the  system's  handling  of  network  and  API  errors  during  employee  
+registration.
+ 
+ 
+4.2.3  Scope  
+The  scope  of  this  testing  effort  includes  testing  the  main  functions  of  the  NexCorp  HR  
+Portal,
+ 
+including
+ 
+login,
+ 
+HR
+ 
+Staff
+ 
+registration,
+ 
+the
+ 
+five-step
+ 
+employee
+ 
+registration
+ 
+process,
+ 
+Employee
+ 
+Directory,
+ 
+and
+ 
+HR
+ 
+Dashboard.
+ 
+The
+ 
+testing
+ 
+covers
+ 
+both
+ 
+positive
+ 
+and
+ 
+negative
+ 
+scenarios,
+ 
+including
+ 
+input
+ 
+validation,
+ 
+authentication
+ 
+and
+ 
+access
+ 
+control,
+ 
+employee
+ 
+data
+ 
+submission,
+ 
+and
+ 
+network
+ 
+or
+ 
+API
+ 
+failure
+ 
+handling.
+ 
+It
+ 
+also
+ 
+covers
+ 
+the
+ 14   
+PAGE 15
+interaction  between  the  web  portal,  REST  API,  and  SQLite  database  to  verify  that  
+employee
+ 
+information
+ 
+is
+ 
+submitted
+ 
+and
+ 
+stored
+ 
+correctly.
+ 
+Non-functional
+ 
+testing,
+ 
+such
+ 
+as
+ 
+performance,
+ 
+load,
+ 
+and
+ 
+security
+ 
+testing,
+ 
+is
+ 
+excluded
+ 
+from
+ 
+the
+ 
+scope.
+ 
+ 
+ 
+4.2.4  Release  and  Testing  Context  
+The  system  is  at  its  initial  academic  release  stage  (v1.0.0)  and  has  not  previously  
+undergone
+ 
+formal
+ 
+quality
+ 
+assurance.
+ 
+Testing
+ 
+is
+ 
+conducted
+ 
+in
+ 
+a
+ 
+local
+ 
+development
+ 
+environment
+ 
+using
+ 
+Cypress
+ 
+v16.1.0.
+ 
+The
+ 
+proposal
+ 
+identifies
+ 
+missing
+ 
+input
+ 
+validation,
+ 
+an
+ 
+authentication
+ 
+session-storage
+ 
+mismatch,
+ 
+absent
+ 
+network
+ 
+submission
+ 
+feedback
+ 
+and
+ 
+the
+ 
+absence
+ 
+of
+ 
+an
+ 
+automated
+ 
+test
+ 
+suite
+ 
+as
+ 
+key
+ 
+testing
+ 
+concerns.
+ 
+ 
+4.3  Test  Items  
+The  following  modules/components  are  within  the  system-level  test  scope:  
+ID
+  
+Test
+ 
+Item
+ 
+/
+ 
+Module
+  
+Main
+ 
+Components
+  
+Testing
+ 
+Scope
+  
+Priority
+  
+TI-01   Login  Authentication   
+login.html,  router.js,  sessionStorage/localStorage   
+Valid/invalid  login,  empty  fields,  authorization  and  session  persistence   
+High   
+TI-02   HR  Staff  signup.html   Account  creation,  Medium   
+15   
+PAGE 16
+Account  Registration   
+required  fields  and  credential  storage  or  usage.   
+TI-03   Five-Step  Employee  Registration   
+index.html   Step  navigation,  30-field  input,  validation,  review  and  submit  .  
+High   
+TI-04   REST  API  –  Employee  Registration   
+POST  /api/register   
+Successful  submission,  payload  handling  and  failure  behavior  .  
+High   
+TI-05   REST  API  –  Employee  Directory   
+GET  /api/employees   
+Retrieval  of  employee  records  .  
+High   
+TI-06   REST  API  –  Employee  Deletion   
+DELETE  /api/employees/:id   
+Offboarding  or  removal  of  employee  records.   
+Medium   
+TI-07   REST  API  –  Dashboard  Statistics   
+GET  /api/stats   Live  total  of  active  and  inactive  statistics  .  
+Medium   
+TI-08   Employee  Directory   
+directory.html   Search,  filter,  dossier  view,  CSV  export  and  
+High   
+16   
+PAGE 17
+offboarding  .  
+TI-09   Home  Dashboard   home.html   Statistics,  recent  registrations  and  navigation  .  
+Medium   
+TI-10   Database  Integration   
+SQLite  users/employees  data   
+Persistence  and  consistency  of  submitted  or  deleted  records  .  
+High   
+ 
+ 
+ 
+       
+ 
+  
+17   
+PAGE 18
+4.4   Features  to  be  Tested  
+Features  are  selected  from  the  user's  viewpoint  and  prioritized  according  to  business  
+impact
+ 
+and
+ 
+the
+ 
+defects
+ 
+identified
+ 
+in
+ 
+the
+ 
+system
+ 
+proposal.
+  Feature  Positive  Scenarios  Negative  /  Boundary  Scenarios  Risk  Login  Account  
+Login  with  valid  HR  Staff  credentials  and  access  the  portal  successfully.   
+Empty  credentials,  unregistered  email,  incorrect  password,  and  unauthorized  access  to  protected  pages.   
+High  
+Create  HR  Staff  Account   
+Create  an  HR  Staff  account  using  valid  required  information.   
+Missing  required  information,  invalid  email,  password  mismatch,  or  duplicate  account.   
+Medium  
+Enter  Personal  Information   
+Enter  valid  employee  personal  information  and  proceed  to  the  next  step.   
+Empty  first/last  name,  numbers  in  name  fields,  invalid  email,  or  missing  required  information.   
+High  
+Enter  Account  Credentials   
+Enter  valid  username  and  matching  password  and  proceed  successfully.   
+Empty  password,  mismatched  password  and  confirmation  or  missing  required  credentials.   
+High  
+Enter  Address  Details   
+Enter  the  employee's  complete  residential  address  information.   
+Missing  or  incomplete  address  information.   
+Medium  
+Enter  Employmen
+Enter  the  employee's  employment  and  
+Missing  required  information  or  Terms  and  Conditions  not  
+Medium  
+18   
+PAGE 19
+t  and  Professional  Profile   
+professional  information  and  accept  the  Terms  and  Conditions.   
+accepted.   
+Review  and  Submit  Registration   
+Review  the  employee's  information  and  successfully  submit  a  valid  registration.   
+Incomplete  or  invalid  information  prevents  successful  submission.   
+High  
+Employee  Directory   
+View,  search,  filter,  view  employee  details,  export  records,  and  offboard  an  employee.   
+Search  for  an  unknown  employee,  handle  no  available  records,  or  verify  that  an  offboarded  employee  no  longer  appears.   
+High  
+HR  Dashboard   
+View  current  employee  statistics  and  recent  employee  registrations.   
+Handle  unavailable  or  empty  employee  information  appropriately.   
+Medium  
+          19   
+PAGE 20
+4.5  Features  Not  to  be  Tested   
+  Feature  Not  to  be  Tested  
+Reason  for  Exclusion  
+Two-Factor  Authentication  (2FA)  functionality   
+The  2FA  preference  is  recorded  during  employee  registration,  but  the  actual  authentication  process  using  2FA  is  not  tested.   
+Network  Security  and  Penetration  Testing  
+Vulnerability  scanning  and  penetration  testing   are  outside  the  scope  of  this  project.   
+Cross-Browser  Compatibility  
+The  system  is  tested  using  Google  Chrome  only  which  compatibility  with  other  web  browsers  is  not  evaluated.   
+Production  Deployment  and  Cloud  Hosting  
+Testing  is  performed  in  a  local  development  environment,  so  production  servers  and  cloud  deployment  are  not  included.   
+Third-Party  Infrastructure  
+Failures  involving  external  infrastructure  outside  the  NexCorp  application  and  its  local  services  are  not  included.  
+Performance  and  Load  Testing   
+The  testing  focuses  on  functional  behaviour  and  does  not  evaluate  system  performance  under  heavy  workloads  or  multiple  simultaneous  users.   
+  
+20   
+PAGE 21
+ 
+4.6  Testing  Approach  
+4.6.1  Overall  Strategy  
+ The  project  will  use  automated  system-level  End-to-End  (E2E)  testing  using  Cypress  
+The
+ 
+automated
+ 
+tests
+ 
+will
+ 
+simulate
+ 
+actual
+ 
+HR
+ 
+Staff
+ 
+interactions
+ 
+with
+ 
+the
+ 
+NexCorp
+ 
+HR
+ 
+Portal,
+ 
+including
+ 
+login,
+ 
+employee
+ 
+registration,
+ 
+form
+ 
+validation,
+ 
+navigation
+ 
+and
+ 
+submission.
+ 
+Cypress
+ 
+is
+ 
+selected
+ 
+because
+ 
+it
+ 
+can
+ 
+automate
+ 
+browser
+ 
+interactions,
+ 
+verify
+ 
+expected
+ 
+results
+ 
+and
+ 
+simulate
+ 
+network
+ 
+failure
+ 
+conditions.
+ 
+Automated
+ 
+testing
+ 
+also
+ 
+allows
+ 
+the
+ 
+same
+ 
+test
+ 
+cases
+ 
+to
+ 
+be
+ 
+repeated
+ 
+during
+ 
+regression
+ 
+testing
+ 
+after
+ 
+system
+ 
+changes.
+ 
+   
+4.6.2  Testing  Levels  and  Types  
+  Level  /  Type  Application  in  This  Project  
+Purpose  
+End-to-End  Testing  
+Complete  HR  Staff  workflows  using  Cypress  browser  automation   
+Verify  that  complete  user  workflows  operate  correctly  from  login  to  employee  registration  and  submission.   Functional  Testing  
+Login,  registration  form,  navigation,  Directory  and  
+Verify  that  each  system  function  
+21   
+PAGE 22
+Dashboard   produces  the  expected  result.   Negative  Testing  
+Invalid  input,  incorrect  credentials,  incomplete  forms  and  submission  failures   
+Verify  that  the  system  handles  invalid  conditions  correctly  and  displays  appropriate  feedback.   Regression  Testing  
+Re-run  automated  test  cases  after  changes  or  defect  fixes   
+Ensure  that  existing  functions  continue  to  work  after  modifications.   Integration  Testing  
+Interaction  between  browser,  REST  API  and  SQLite  database   
+Verify  that  employee  information  flows  correctly  between  system  components.     4.6.3  Test  Design  Techniques     ●  Equivalence  Partitioning  –  Used  to  divide  input  data  into  valid  and  invalid  
+groups,
+ 
+such
+ 
+as
+ 
+valid/invalid
+ 
+names,
+ 
+emails
+ 
+and
+ 
+passwords.
+ 
+This
+ 
+reduces
+ 
+unnecessary
+ 
+test
+ 
+cases
+ 
+while
+ 
+still
+ 
+testing
+ 
+important
+ 
+input
+ 
+categories.
+  ●  Boundary  Value  Analysis  –  Used  to  test  minimum,  maximum  and  edge  values  
+for
+ 
+fields
+ 
+with
+ 
+numeric
+ 
+or
+ 
+length
+ 
+limits,
+ 
+where
+ 
+applicable.
+  ●  Negative  Testing  –  Used  to  test  incorrect  credentials,  invalid  input,  incomplete  22   
+PAGE 23
+forms  and  submission  failures  to  ensure  the  system  handles  errors  correctly.   ●  State  and  Navigation  Testing  –  Used  to  verify  login  status,  protected-page  access  
+and
+ 
+movement
+ 
+through
+ 
+the
+ 
+five
+ 
+employee
+ 
+registration
+ 
+steps.
+  ●  Decision-Based  Testing  –  Used  for  conditions  where  the  result  depends  on  a  
+decision,
+ 
+such
+ 
+as
+ 
+Terms
+ 
+and
+ 
+Conditions
+ 
+acceptance,
+ 
+password
+ 
+confirmation
+ 
+and
+ 
+authentication.
+  ●  Error  Guessing  –  Used  to  test  likely  problem  areas  already  identified  in  the  
+system,
+ 
+including
+ 
+session-related
+ 
+problems
+ 
+and
+ 
+submission
+ 
+failure
+ 
+handling.
+ 
+4.6.4  Automation  and  Tools  
+   Tool/Technology  Use  Cypress  v16.1.0  Automated  E2E  browser  tests,  assertions  and  API  interception  Google  Chrome  Primary  browser  under  test  Node.js  /  Express.js  Application  backend  and  REST  API  SQLite  Persistent  employee/account  data  JavaScript  Cypress  test  implementation  VS  Code  Test  development  and  execution  environment  Cypress  Test  Runner  /  CLI  
+Interactive  and  headless  test  execution  and  result  reporting    Cypress  is  selected  as  the  primary  automated  testing  tool  because  the  NexCorp  HR  23   
+PAGE 24
+Portal  is  a  web-based  application  and  Cypress  supports  browser-based  End-to-End  
+testing,
+ 
+user
+ 
+interaction
+ 
+simulation,
+ 
+assertions
+ 
+and
+ 
+controlled
+ 
+network
+ 
+failure
+ 
+testing.
+ 
+Google
+ 
+Chrome
+ 
+is
+ 
+used
+ 
+as
+ 
+the
+ 
+primary
+ 
+test
+ 
+browser
+ 
+because
+ 
+it
+ 
+is
+ 
+the
+ 
+selected
+ 
+browser
+ 
+for
+ 
+the
+ 
+project's
+ 
+test
+ 
+environment.
+ 
+  
+4.6.5  Test  Data  
+Test  data  will  include  valid,  invalid,  boundary  and  failure-triggering  data.  
+Data  Category  Examples  /  Use  Valid  employee  data  
+Alphabetic  names,  valid  email,  matching  passwords,  complete  address  and  employment  data  Invalid  name  Sarah123  /  Connor99  to  verify  name  validation  Invalid  email  sarahconnor_at_nexcorp.com  to  verify  missing  @  Password  mismatch  
+Password  and  Confirm  Password  contain  different  values  Empty  login  Blank  corporate  email  and  password  Invalid  login  Unregistered  email  or  incorrect  password  API  failure  Cypress  cy.intercept()  with  forceNetworkError  for  POST  /api/register  Directory  data  Seeded/sample  employees  and  newly  registered  employee  records  
+  
+ 
+24   
+PAGE 25
+4.6.6  Metrics   
+The  following  metrics  will  be  used  to  measure  and  evaluate  the  testing  progress  and  
+results
+ 
+of
+ 
+the
+ 
+NexCorp
+ 
+HR
+ 
+Employee
+ 
+Registration
+ 
+&
+ 
+Management
+ 
+Portal.
+ 
+ 
+ 
+ 
+Metric  Description  
+Test  Execution  Rate  
+Measures  the  percentage  of  planned  test  cases  that  have  been  executed.  
+Pass  Rate  Measures  the  percentage  of  executed  test  cases  that  pass  successfully.  
+Fail  Rate  Measures  the  percentage  of  executed  test  cases  that  fail.  
+Defect  Count  by  Severity  
+Records  the  number  of  defects  identified  according  to  Critical,  High,  Medium,  and  Low  severity  levels.  
+Feature  Coverage  
+Measures  whether  the  planned  system  features,  such  as  login,  employee  registration,  Employee  Directory,  and  Dashboard,  have  been  tested.  
+Regression  Status  
+Records  whether  previously  tested  functions  still  work  correctly  after  defects  are  fixed  or  changes  are  made.  
+ 
+ 
+ 
+ 
+25   
+PAGE 26
+4.7  Pass/Fail  Criteria  
+4.7.1  Test  Case  Criteria   
+      Condition  Pass  Criteria  Fail  Criteria  Functional  behavior  
+Actual  result  matches  expected  result  with  correct  API  behavior.  
+Any  functional  result  differs  from  the  expected  result.  
+Validation  Invalid  input  is  rejected  and  appropriate  error  feedback  is  visible.  
+Invalid  data  is  accepted,  saved  or  no  appropriate  feedback  is  shown.  Authentication  Valid  users  gain  access  and  invalid/unauthorized  users  are  denied.  
+Valid  user  is  denied  or  unauthorized  user  gains  protected  access.  Session  persistence  
+Authenticated  session  remains  valid  for  protected  pages  as  designed.  
+Authenticated  user  is  redirected  incorrectly  or  unauthorized  access  is  allowed.  API  submission  Successful  request  produces  correct  confirmation  and  persistent  record.  
+Submission  fails  silently,  produces  incorrect  state  or  corrupts  data.  
+Network  failure  Failure  message/visual  state  is  displayed  to  the  user.  
+Failure  is  silent,  misleading  or  leaves  the  UI  in  an  incorrect  state.  
+26   
+PAGE 27
+Regression  Previously  passing  critical  tests  remain  passing  after  fixes.  
+A  previously  passing  critical  test  fails  after  a  change.  
+     
+ 
+4.7.2  Overall  Test  Completion  Criteria   
+Testing  will  be  considered  complete  when  the  following  criteria  are  met:  
+●  100%  of  planned  critical/high-priority  automated  test  cases  are  executed.  ●  All  critical  authentication,  registration  validation  and  API-failure  tests  pass  
+before
+ 
+the
+ 
+final
+ 
+submission.
+ ●  No  open  critical  defects  remain.  ●  No  open  high-severity  defect  remains  that  prevents  the  main  employee  
+registration
+ 
+workflow
+ 
+or
+ 
+authenticated
+ 
+access.
+ ●  Any  remaining  medium  or  low  defects  are  documented  with  severity,  evidence  
+and
+ 
+disposition.
+ ●  Test  results  and  defect  evidence  are  recorded  and  reproducible.  ●  Critical  test  cases  affected  by  defect  fixes  are  re-executed  successfully  to  
+confirm
+ 
+that
+ 
+no
+ 
+regression
+ 
+problems
+ 
+are
+ 
+introduced.
+ 
+      27   
+PAGE 28
+4.8  Suspension  and  Resumption  Criteria  
+4.8.1  Suspension  Criteria   
+Testing  will  be  temporarily  suspended  when  any  of  the  following  conditions  occur:  
+ 
+●  The  application  cannot  start  or  the  local  server  is  unavailable  for  more  than  30  
+minutes.
+ ●  A  blocking  defect  prevents  access  to  the  majority  of  test  functions,  such  as  a  
+persistent
+ 
+login
+ 
+failure
+ 
+affecting
+ 
+all
+ 
+protected
+ 
+pages.
+ ●  Database  corruption  or  loss  of  test  data  prevents  reliable  execution.  ●  The  application  version  changes  significantly  during  test  execution  and  a  stable  
+version
+ 
+cannot
+ 
+be
+ 
+identified.
+ 
+ ●  Cypress  cannot  launch  or  execute  the  automated  test  suite  because  of  a  testing  
+tool
+ 
+or
+ 
+environment
+ 
+failure.
+ 
+  
+4.8.2  Resumption  Criteria   
+Testing  will  resume  when  the  following  conditions  are  satisfied:  
+●  The  NexCorp  HR  Portal  and  local  application  server  are  restored  and  operating  
+normally.
+ 
+ ●  The  blocking  defect  is  fixed  and  the  affected  function  can  be  tested  again.  ●  Database  and  required  test  data  have  been  restored  or  recreated.  ●  A  stable  application  version  has  been  identified  and  is  ready  for  testing.  ●  Cypress  and  the  required  testing  environment  are  functioning  correctly.  ●  The  test  of  application  startup,  login  and  navigation  is  successfully  completed  28   
+PAGE 29
+before  the  suspended  testing  continues.  
+ 
+4.9  Environmental  Needs  
+4.9.1  Hardware  
+ 
+Hardware  Requirement  
+Laptop  Windows  11-compatible  computer  capable  of  running  the  NexCorp  HR  Portal  and  Cypress  testing  environment.  
+Memory  (RAM)  Sufficient  RAM  to  run  Node.js,  Google  Chrome,  Visual  Studio  Code,  SQLite,  and  Cypress  simultaneously.  
+Storage  Sufficient  storage  for  the  application,  test  scripts,  database,  screenshots,  and  test  reports.  
+Network  Connection  Stable  Internet/network  connection  for  package  installation  and  required  development  resources.  
+ 
+ 
+4.9.2  Software  Configuration  
+   Component  Required  Configuration  
+29   
+PAGE 30
+Operating  System  Windows  11  Browser  Google  Chrome  –  primary  test  browser  Node.js  Node.js  runtime  installed  and  available  in  PATH  Application  Server  Node.js  +  Express.js,  running  locally  Database  SQLite  Test  Framework  Cypress  v16.1.0  Editor  Visual  Studio  Code  Application  URL  http://localhost:3000  Test  Runner  Cypress  interactive  runner  and/or  headless  CLI    
+4.9.3  Test  Environment  Configuration  
+●  The  application  shall  be  started  from  the  project  directory  before  E2E  execution.  ●  The  SQLite  database  shall  be  available  and  contain  appropriate  test  data  where  
+dashboard
+ 
+tests
+ 
+require
+ 
+it.
+ ●  Cypress  shall  be  configured  to  use  the  local  application  URL.  ●  Tests  shall  use  isolated  or  resettable  test  data  where  possible  to  avoid  
+dependencies
+ 
+between
+ 
+test
+ 
+cases.
+ ●   API  interception  shall  be  used  only  for  controlled  network-failure  scenarios  and  
+shall
+ 
+not
+ 
+replace
+ 
+normal
+ 
+end-to-end
+ 
+API
+ 
+execution.
+ 
+ 
+   
+30   
+PAGE 31
+4.10   Responsibilities  And  Schedule  
+ 
+4.10.1  Responsibilities   
+    Name  Role  Responsibilities   Farah  Wahida  
+ Test  Manager  
+●  Define  the  testing  objectives,  scope,  testing  approach  and  completion  criteria.  ●  Assign  testing  activities  and  specific  modules  to  team  members.  ●  Monitor  the  progress  of  test  case  preparation,  Cypress  implementation,  test  execution  and  defect  reporting.  ●  Review  the  overall  test  plan  and  test  cases.   ●  Ensure  that  testing  evidence,  such  as  screenshots,  Cypress  results  and  defect  records,  is  properly  documented.  
+Uswatul  Hasanah  
+Test  Analyst  ●  Analyze  system  user  flows  and  features  to  identify  E2E  testing  conditions  for  Cypress  automation.  ●  Design  positive,negative,  and  edge-case  test  scenarios  for  input  validation  and  form  navigation.  
+31   
+PAGE 32
+●  Prepare  test  data  and  configure  API  network  interception  using  cy.intercept()  for  failure  scenarios.  ●  Define  expected  Cypress  assertions,  UI  states,  and  pass/fail  criteria  for  each  test  case.  ●  Analyze  Cypress  test  runner  logs,  screenshots,  and  execution  results  to  document  defects.  
+Nursyasya  Aina   
+Test  Engineer  ●  Develop  test  cases  for  employee  registration,  authentication,  validation,  and  other  main  system  functions  based  on  system  requirements,  covering  valid  and  invalid  inputs.  ●  Execute  functional  and  negative  testing  to  verify  system  functions  and  identify  errors  through  invalid  inputs  and  incorrect  user  actions.  ●  Develop  and  run  Cypress  E2E  automated  tests  to  simulate  HR  Staff  interactions  and  support  regression  testing.  ●  Identify  and  document  defects  by  recording  the  expected  result,  actual  result,  and  reproduction  steps.  ●  Analyse  and  report  test  results  by  reviewing  manual  and  automated  testing  
+32   
+PAGE 33
+outcomes  and  summarising  passed,  failed,  and  identified  issues.   Nurul  Syazwani  
+Automation  Test  Engineer  
+●  Develop  and  maintain  Cypress  End-to-End  (E2E)  automated  test  scripts  based  on  the  approved  test  cases  and  system  requirements.  ●  Automate  testing  for  employee  registration,  form  navigation,  input  validation,  authentication  and  submission  error  handling.  ●  Implement  Cypress  commands,  selectors  and  assertions  to  verify  expected  system  behaviour  and  user  interface  responses.  ●  Configure  automated  test  execution  for  both  positive  and  negative  test  scenarios,  including  simulated  backend  or  network  request  failures.  ●  Review  test  execution  results,  investigate  failed  automated  tests  and  update  test  scripts  when  required.  ●  Organize  Cypress  test  files,  screenshots  and  execution  evidence  to  support  defect  reporting  and  regression  testing.  
+   33   
+PAGE 34
+4.10.2   Test  Deliverables   
+  Deliverable  Description  Owner  
+Test  Plan  Defines  the  testing  scope,  approach,  criteria,  environment,  responsibilities,  and  schedule.  
+Test  Manager  
+Test  Cases  Documents  the  test  scenarios,  test  data,  expected  results,  and  pass/fail  conditions  for  the  planned  system  functions.  
+ Test  Engineer  
+Cypress  Test  Scripts  
+Automated  E2E  test  scripts  covering  the  selected  NexCorp  HR  Portal  workflows.  
+Automation  Test  Engineer  Test  Data  Valid,  invalid,  and  boundary  data  used  to  test  employee  registration,  authentication,  and  other  functions.  
+Test  Analyst  
+Test  Execution  Results  
+Records  the  Pass/Fail  results  and  testing  evidence  obtained  during  test  execution.  
+Automation  Test  Engineer  
+Defect  Reports  
+Documents  identified  defects,  including  severity,  expected  result,  actual  result,  reproduction  steps,  and  evidence.  
+Test  Engineer  
+Regression  Results  
+Records  the  results  of  retesting  and  regression  testing  after  defects  are  fixed  or  system  changes  are  made.  
+ Automation  Test  Engineer  
+Final  Test  Report  
+Summarizes  test  coverage,  test  results,  defects,  metrics,  and  overall  testing  findings.  
+Test  Manager  
+ 
+34   
+PAGE 35
+4.10.2  Schedule   
+ Week  Phase  Key  Activities  Key  Deliverable  
+Week  1  Project  Setup  Initialization  
+●   Set  up  the  NexCorp  HR  Portal  project.  ●  Install  and  configure  Cypress.  ●  Verify  that  the  application  and  Cypress  testing  environment  can  run  successfully   
+Testing  Environment  Ready  
+Week  2  Requirement  Analysis  ●  Review  system  user  flows  and  key  features  to  identify  testing  conditions,risks  and  priority  areas.  
+Feature  And  Requirement  Checklist  
+Week  3  Test  Planning  ●  Draft  the  project  Proposal  document  and  initial  Test  Plan  
+Initial  Test  Plan   
+35   
+PAGE 36
+document.  Week  4  Test  Case  Design   ●  Design  test  cases  for  login,  signup,  five-step  registration,  validation,  directory,  dashboard,  and  API  interactions.   
+Test  Cases  Document   
+Week  5  Test  Scripting   ●  Convert  the  designed  test  cases  into  Cypress  automated  tests.  ●  Prepare  valid,  invalid  and  boundary  test  data.   
+Automated  Test  Cases  Draft   
+Week  6  Advanced  Test  Scenarios   
+●  Complete  negative,  boundary,  authentication  and  API  failure  scenarios  using  Cypress  interception  where  required.  authentication.  
+Completed  Test  Suite   
+36   
+PAGE 37
+Week  7  Test  Review  And  Readiness   
+●  Review  test  cases  and  scripts.  ●  Verify  test  data,  check  test  environment  ●  Perform  smoke  testing  before  full  execution.   
+Test  Execution  Ready   
+Week  8  First  Test  Execution  ●  Run  the  complete  automated  test  suite.  ●  Record  pass/fail  results.  ●  Identify  defects,  and  collect  evidence.   
+Initial  Execution  Logs  And  Defect  List  
+Week  9  Defect  Fixing  And  Retesting  
+●  Verify  reported  defects.  ●  Rerun  failed  test  cases.  ●  Perform  regression  testing  to  ensure  fixes  do  not  affect  existing  functions.   
+Bug  Verification  And  Retest  Logs  
+37   
+PAGE 38
+Week  10  Final  Execution   ●  Perform  the  final  clean  execution  of  the  automated  test  suite.  ●  Generate  the  final  Cypress  test  results.   
+Test  Suite  and  Project  Test  Report  
+Week  11  Test  Analysis  And  Report  Writing  
+●  Analyse  testing  outcomes.  ●  summarize  defect  severity.  ●  Prepare  the  final  testing  report.   
+Final  Testing  Report  Draft  
+Week  12  Documentation  Review  And  Submission  
+●  Review  and  finalize  the  test  plan,  test  cases,  test  results,  defect  evidence  and  final  report  before  submission.   
+Complete  Testing  Analysis  Report  
+38   
+PAGE 39
+Week  13  Presentation  And  Project  Sign  Off  
+●  Prepare  presentation  materials.  ●  Present  testing  outcomes  and  findings.  ●   Complete  project  sign-off.   
+Final  Project  Presentation  
+ 
+   
+ 
+ 
+ 
+ 
+  
+ 
+       
+ 
+39   
+PAGE 40
+5  Conclusion  
+In  conclusion,  the  NexCorp  HR  Employee  Registration  And  Management  Portal  was  
+created
+ 
+to
+ 
+enhance
+ 
+the
+ 
+effectiveness
+ 
+and
+ 
+structure
+ 
+of
+ 
+HR
+ 
+processes
+ 
+within
+ 
+NexCorp
+ 
+Corporation.
+ 
+However,
+ 
+thorough
+ 
+testing
+ 
+is
+ 
+very
+ 
+crucial
+ 
+to
+ 
+confirm
+ 
+that
+ 
+the
+ 
+platform
+ 
+functions
+ 
+correctly
+ 
+and
+ 
+dependably
+ 
+according
+ 
+to
+ 
+its
+ 
+design
+ 
+specifications.
+ 
+This  initiative  utilizes  Cypress  v16.1.0  to  create  an  automated  End-to-End  (E2E)  test  
+suite
+ 
+for
+ 
+the
+ 
+systematic
+ 
+assessment
+ 
+of
+ 
+the
+ 
+portal's
+ 
+essential
+ 
+features.
+ 
+Testing
+ 
+emphasizes
+ 
+essential
+ 
+user
+ 
+workflows,
+ 
+which
+ 
+encompass
+ 
+the
+ 
+five-step
+ 
+registration
+ 
+procedure,
+ 
+validation
+ 
+rules
+ 
+for
+ 
+inputs,
+ 
+authentication
+ 
+and
+ 
+access
+ 
+management,
+ 
+as
+ 
+well
+ 
+as
+ 
+handling
+ 
+network
+ 
+errors.
+ 
+Positive
+ 
+and
+ 
+negative
+ 
+test
+ 
+cases,
+ 
+along
+ 
+with
+ 
+automated
+ 
+checks,
+ 
+are
+ 
+employed
+ 
+to
+ 
+confirm
+ 
+anticipated
+ 
+system
+ 
+behavior
+ 
+and
+ 
+assess
+ 
+response
+ 
+strategies
+ 
+amid
+ 
+API
+ 
+failures.
+ 
+In  the  end,  this  methodical  testing  approach  uncovers  essential  functional  flaws  and  
+offers
+ 
+useful
+ 
+insights
+ 
+for
+ 
+enhancements
+ 
+ahead.
+ 
+This
+ 
+project
+ 
+guarantees
+ 
+a
+ 
+more
+ 
+reliable,
+ 
+strong,
+ 
+and
+ 
+efficient
+ 
+HR
+ 
+registration
+ 
+management
+ 
+system
+ 
+by
+ 
+confirming
+ 
+essential
+ 
+features
+ 
+through
+ 
+consistent
+ 
+test
+ 
+execution.
+ 
+ 
+40   
+PAGE 41
+Test  Case  Design  Items   Module  Name  Employee  Registration  Step  1  and  Employee  Directory   
+Test  Case  Description  Test  personal  information  validation  and  employee  directory  functions  using  valid  and  invalid  inputs   
+Tester  Name  Nurul  Syazwani   Date  Tested  19-10-2026   
+Reviewed  By  Farah  Wahida  Prerequisites  1.  Node.js  and  Cypress  are  installed.   2.  Server  is  running  at http://localhost:3000.   3.  The  test  sets  a  logged-in  session.   
+Test  Priority  High  /  Medium   Postrequisites  Review  the  Cypress  results  and  generated  test  report.   
+Version  1.0  Test  Type  Manual  and  automated  functional  testing  using  Cypress   
+  
+ 
+Test  Case  ID  
+Requirement  /  Test  Basis   
+Test  Scenario  /  Test  Objective   
+Test  Design  Technique   
+Preconditions   
+Test  Data  /  Inputs   
+Test  Steps  /  Procedure   
+Expected  Result   
+Actual  Result   
+Pass/Fail  Status   
+Priority  /  Risk   
+Postconditions   
+Defect  ID   
+TC-M1-001  Step  1:  Personal  Information  
+Check  first  name  validation.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+Sarah  1.  Fill  Step  1.  2.  Set  submission  prerequisites.  3.  Submit.  4.  Check  request.  
+Valid  first  name  is  accepted  and  included  in  the  registration  request.  
+M1-P13:  Request  contained  the  expected  values.  
+Passed  High  Registration  request  is  intercepted.  
+N/A  
+Step  1:  Personal  Information  
+Check  first  name  validation.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+(empty);  Sarah123;  "    "  
+1.  Test  each  invalid  value  separately.  2.  Enter  matching  passwords  and  
+First  name  error  appears;  no  registration  requests  are  sent.  
+M1-P05;  M1-P06;  M1-P07:  All  listed  checks  passed.  
+Passed  High  Form  returns  to  Step  1.  
+N/A  
+PAGE 42
+2   
+accept  terms.  3.  Submit.  
+TC-M1-002  Step  1:  Personal  Information  
+Check  last  name  validation.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+Connor  1.  Fill  Step  1.  2.  Set  submission  prerequisites.  3.  Submit.  4.  Check  request.  
+Valid  last  name  is  accepted  and  included  in  the  registration  request.  
+M1-P13:  Request  contained  the  expected  values.  
+Passed  High  Registration  request  is  intercepted.  
+N/A  
+Step  1:  Personal  Information  
+Check  last  name  validation.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+(empty);  Connor123;  "    "  
+1.  Test  each  invalid  value  separately.  2.  Enter  matching  passwords  and  accept  terms.  3.  Submit.  
+Last  name  error  appears;  no  registration  requests  are  sent.  
+M1-P08;  M1-P09;  M1-P10:  All  listed  checks  passed.  
+Passed  High  Form  returns  to  Step  1.  
+N/A  
+TC-M1-003  Step  1:  Personal  Information  
+Check  email  validation.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+sarah.connor@example.com  
+1.  Fill  Step  1.  2.  Set  submission  prerequisites.  3.  Submit.  4.  Check  request.  
+Valid  email  is  accepted  and  included  in  the  registration  request.  
+M1-P13:  Request  contained  the  expected  values.  
+Passed  High  Registration  request  is  intercepted.  
+N/A  
+Step  1:  Personal  Information  
+Check  email  validation.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+(empty);  invalid-email  
+1.  Test  each  invalid  value  separately.  2.  Enter  matching  passwords  and  accept  terms.  3.  Submit.  
+Email  error  appears;  no  registration  requests  are  sent.  
+M1-P11;  M1-P12:  All  listed  checks  passed.  
+Passed  High  Form  returns  to  Step  1.  
+N/A  
+TC-M1-004  Step  1:  Personal  Information  
+Check  personal  fields  and  retained  information.  
+Checklist-based  User  need  to  passed  the  log  in  page.  
+Sarah;  Louise;  Connor;  sarah.connor@example.com;  +15550192834;  1990-05-12;  Female;  US;  ID-8839201  
+1.  Check  fields.  2.  Enter  data.  3.  Click  Next  and  Back.  4.  Compare  values.  
+Fields  are  visible  and  entered  values  remain  after  Next  and  Back.  
+M1-P01;  M1-P02:  All  listed  checks  passed.  
+Passed  Medium  Step  1  stays  open.  N/A  
+Step  1:  Personal  Information  
+Check  personal  fields  and  retained  information.  
+Checklist-based  User  need  to  passed  the  log  in  page.  
+N/A  1.  Enter  personal  data.  2.  Click  Next  and  Back.  3.  Check  for  lost  or  changed  values.  
+All  original  values  should  remain.  No  data  loss  should  occur.  
+To  be  recorded.  No  matching  test  in  this  run.  
+Not  executed  Medium  To  be  checked  after  execution.  
+N/A  
+TC-M1-005  Step  1:  Personal  Information  
+Check  exclusive  gender  selection.  
+State  transition  User  need  to  passed  the  log  in  page.  
+Male;  Female  1.  Select  Male.  2.  Select  Female.  
+Female  is  checked;  Male  is  unchecked.  
+M1-P03:  Only  Female  remained  checked.  
+Passed  Medium  Female  is  selected.  N/A  
+PAGE 43
+3   
+Step  1:  Personal  Information  
+Check  exclusive  gender  selection.  
+State  transition  User  need  to  passed  the  log  in  page.  
+Male  +  Female  1.  Attempt  to  create  a  simultaneous  selection.  2.  Check  stored  selection.  
+The  UI  must  allow  only  one  gender  selection.  
+To  be  recorded.  No  matching  test  in  this  run.  
+Not  executed  Medium  To  be  checked  after  execution.  
+N/A  
+TC-M1-006  Step  1:  Personal  Information  
+Check  nationality  selection.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+US;  CA;  UK  1.  Select  each  option.  2.  Check  its  value.  
+Each  selected  value  is  correct.  
+M1-P04:  All  three  options  worked.  
+Passed  Medium  UK  is  selected  last.  N/A  
+Step  1:  Personal  Information  
+Check  nationality  selection.  
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+ZZ  1.  Attempt  an  unsupported  nationality  value.  2.  Check  handling  at  submission.  
+Unsupported  value  should  be  rejected  if  nationality  validation  is  required.  This  rule  is  not  verified  by  this  run.  
+To  be  recorded.  No  matching  test  in  this  run.  
+Not  executed  Medium  To  be  checked  after  execution.  
+N/A  
+TC-M1-007  Step  1:  Personal  Information  
+Check  that  a  valid  middle  name  is  accepted.   
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+Louise   Enter  Louise  as  the  middle  name.  Complete  the  required  fields  and  submit.   
+The  middle  name  is  accepted.   
+Record  after  testing.   
+Not  executed  until  tested.   
+Medium  Valid  middle  name  is  included  in  the  request.   
+N/A  
+Step  1:  Personal  Information  
+Check  that  a  middle  name  containing  numbers  is  rejected.   
+Equivalence  partitioning  
+User  need  to  passed  the  log  in  page.  
+213123   Enter  213123  as  the  middle  name.  Complete  the  required  fields  and  submit.   
+An  error  message  appears  and  submission  is  blocked.   
+The  system  accepts  the  numeric  middle  name.   
+Failed,  if  submission  also  accepts  it .   
+Medium  Invalid  middle  name  is  accepted  without  validation.   
+DEF-M1-001   
+TC-M1-008  Employee  Directory  
+Check  directory  loading.  
+Checklist-based  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+Sarah  Connor;  Adam  Wong;  []  
+1.  Load  two  records.  2.  Check  count.  3.  Load  an  empty  list.  4.  Check  message  and  count.  
+Records  and  counts  display  correctly;  an  empty  list  shows  the  no-match  message.  
+M1-D01;  M1-D12:  All  listed  checks  passed.  
+Passed  High  Each  response  shows  the  expected  table  state.  
+N/A  
+Employee  Directory  
+Check  failed  directory  loading.  
+Error  guessing  Common  preconditions;  employee  request  is  forced  to  fail  
+Network  error  1.  Simulate  failed  employee  request.  2.  Open  directory.  
+Failed-to-load  message  appears.  
+M1-D13:  Expected  error  message  appeared.  
+Passed  High  Table  displays  the  error.  
+N/A  
+TC-M1-009  Employee  Directory  
+Check  employee  search  and  reset.  
+Equivalence  partitioning  
+Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+SARAH;  EMP-0101;  Security  Engineer;  sarah.connor@example.com;  (empty)  
+1.  Test  each  query  separately.  2.  Check  the  matching  record.  3.  Clear  search.  4.  
+Each  query  displays  Sarah;  clearing  search  restores  both  records.  
+M1-D02;  M1-D03;  M1-D04;  M1-D05;  M1-D06:  All  listed  checks  passed.  
+Passed  Medium  Clearing  search  displays  both  employees.  
+N/A  
+PAGE 44
+4   
+Check  all  records.  
+Employee  Directory  
+Check  search  without  matching  records.  
+Equivalence  partitioning  
+Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+NoSuchEmployee  1.  Enter  search  text.  2.  Check  message  and  count.  
+No-match  message  appears;  count  is  0  of  2.  
+M1-D07:  Message  and  correct  count  appeared.  
+Passed  Medium  No  matching  record  is  displayed.  
+N/A  
+TC-M1-010  Employee  Directory  
+Check  department  filtering  and  combined  filters.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+HR;  All  Departments;  Sarah  +  IT  
+1.  Test  HR  and  reset.  2.  Search  Sarah  with  IT.  3.  Check  each  result.  
+HR  shows  Adam;  reset  shows  both;  Sarah  with  IT  shows  Sarah.  
+M1-D08;  M1-D09:  All  listed  checks  passed.  
+Passed  Medium  Each  filter  shows  the  expected  records.  
+N/A  
+Employee  Directory  
+Check  a  filter  combination  without  matches.  
+Decision  table  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+Sarah  +  HR  1.  Search  Sarah.  2.  Select  HR.  3.  Check  count.  
+No  matching  record  appears;  result  count  is  0  of  2.  
+M1-D09:  Sarah  with  HR  showed  0  of  2  employees.  
+Passed  Medium  No  matching  employee  is  displayed.  
+N/A  
+TC-M1-011  Employee  Directory  
+Check  dossier  viewing.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+EMP-0101  1.  Click  Inspect  Dossier  for  Sarah.  2.  Check  details.  3.  Click  Close.  
+Sarah's  details  appear;  Close  hides  the  modal.  
+M1-D10:  Correct  details  appeared;  modal  closed.  
+Passed  High  Dossier  modal  is  hidden.  
+N/A  
+Employee  Directory  
+Check  dossier  viewing.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+9999  1.  Attempt  to  open  a  dossier  for  ID  9999.  2.  Check  displayed  information.  
+No  unrelated  employee  dossier  should  be  displayed.  
+To  be  recorded.  No  matching  test  in  this  run.  
+Not  executed  High  To  be  checked  after  execution.  
+N/A  
+TC-M1-012  Employee  Directory  
+Check  refreshing  records.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+Adam  Wong  1.  Open  directory.  2.  Set  updated  response.  3.  Click  Refresh.  
+Only  Adam  appears;  count  is  1  of  1.  
+M1-D11:  Updated  record  and  correct  count  appeared.  
+Passed  Medium  Updated  list  is  displayed.  
+N/A  
+Employee  Directory  
+Check  refreshing  records.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+Network  error  1.  Load  directory.  2.  Fail  the  next  employee  request.  3.  Click  Refresh.  
+A  failed-to-load  message  should  appear.  
+To  be  recorded.  No  matching  test  in  this  run.  
+Not  executed  Medium  To  be  checked  after  execution.  
+N/A  
+TC-M1-013  Employee  Directory  
+Check  offboarding  decisions.  
+Decision  table  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  
+EMP-0101;  OK  1.  Click  Offboard.  2.  Confirm.  3.  Check  request,  
+DELETE  request  and  success  alert  occur;  list  shows  
+M1-D15:  Request,  alert  and  updated  list  matched.  
+Passed  High  Only  Adam  remains  in  mock  list.  
+N/A  
+PAGE 45
+          5   
+Adam  (HR)  alert  and  list.  Adam  only.  
+Employee  Directory  
+Check  offboarding  decisions.  
+Decision  table  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+EMP-0101;  Cancel  1.  Click  Offboard  for  Sarah.  2.  Cancel  confirmation.  
+No  DELETE  request;  Sarah  remains  visible.  
+M1-D14:  No  DELETE  request;  Sarah  stayed  visible.  
+Passed  High  Employee  list  is  unchanged.  
+N/A  
+TC-M1-014  Employee  Directory  
+Check  CSV  export.  Checklist-based  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+Sarah  Connor;  Adam  Wong  
+1.  Click  Export  to  CSV.  2.  Inspect  generated  link  and  CSV.  
+Correct  filename,  headers  and  both  employee  records.  
+M1-D16:  Filename,  headers  and  records  were  correct.  
+Passed  Medium  CSV  link  is  captured  by  test.  
+N/A  
+Employee  Directory  
+Check  CSV  export  without  records.  
+Error  guessing  Common  preconditions;  mock  response  has  no  employees  
+[]  1.  Open  empty  directory.  2.  Click  Export  to  CSV.  
+Alert  says  no  records  are  available  to  export.  
+M1-D17:  Expected  alert  appeared.  
+Passed  Low  Directory  stays  empty.  
+N/A  
+TC-M1-015  Employee  Directory  
+Check  directory  navigation.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+Register  New  Employee  
+1.  Click  Register  New  Employee.  2.  Check  page.  
+Registration  opens  with  Step  1  visible.  
+M1-D18:  Registration  opened  at  Step  1.  
+Passed  Medium  Personal  Information  page  is  open.  
+N/A  
+Employee  Directory  
+Check  directory  navigation.  
+State  transition  Common  preconditions;  two  mock  employees:  Sarah  (IT)  and  Adam  (HR)  
+currentUser:  (empty)  
+1.  Clear  currentUser  in  both  storage  areas.  2.  Open  directory.  
+User  should  be  redirected  to  login.  Authentication  is  outside  the  executed  Member  1  scope.  
+To  be  recorded.  No  matching  test  in  this  run.  
+Not  executed  Medium  To  be  checked  after  execution.  
+N/A  
+PAGE 46
+ 
+ Module  Name  Employee  Registration  (  Role  And  Profile  )  Test  Case  Description  Verify  input  for  occupation,  company,  experience,  salary  and  employee  bio  using  valid  and  invalid  test  data.  Verify  data  retention,  review  display  and  registration  submission.   Tester  Name  Uswatul  Hasanah  Binti  Mathali  Date  Tested  19/10/2026  
+Reviewed  By  Farah  Wahida  Binti  Ahmad  Faizu  Prerequisites  1.  Application  is  running.   2.  Chrome  browser  is  available.   3.  User  is  logged  in.   4.  Steps  1–3  contain  valid  required  data.    Test  Priority  High  Postrequisites  Remove  test  employee  records  created  during  successful  submission  tests.  Version  1.0  Test  Type  Cypress  
+  
+6   
+Test  Case  ID  
+Requirement  /  Test  Basis   
+Test  Scenario  /  Test  Objective   
+Test  Design  Technique   
+Preconditions   Test  Data  /  Inputs   
+Test  Steps  /  Procedure   
+Expected  Result   
+Actual  Result   
+Pass/Fail  Status   
+Priority  /  Risk   
+Postconditions   
+Defect  ID   
+TC-M4-001  REQ-M4-01:  The  system  shall  accept  an  occupation  title  and  display  it  accurately  in  the  review  
+Verify  that  the  entered  occupation  title  appears  correctly  in  the  review  summary.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+Software  Engineer  
+1.  Open  Employment  &  Professional  Profile.  2.  Enter  Software  Engineer  in  
+The  review  summary  displays  Software  Engineer  under  Role  /  Title.   
+The  review  summary  displayed  the  entered  occupation  title  correctly.   
+Pass  Medium  The  review  page  displays  the  entered  occupation  title.  No  registration  is  submitted.   
+-  
+PAGE 47
+7   
+summary.   Occupation  Title.   
+REQ-M4-01:  The  system  shall  reject  occupation  titles  consisting  entirely  of  symbols  and  display  a  validation  message.   
+Verify  that  a  symbols-only  occupation  title  is  rejected  under  the  proposed  validation  rule.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+123@!#  1.  Open  Employment  &  Professional  Profile.  2.  Enter  123@!#   in  Occupation  Title.  
+An  occupation  validation  message  appears  and  registration  is  blocked.   
+The  system  accepted  the  symbols  and  only  occupation  title  without  displaying  a  validation  message.   
+Fail  Medium  Registration  is  blocked.  No  employee  record  is  created.  The  form  remains  available  for  correction.   
+-  
+TC-M4-002  REQ-M4-02:  The  system  shall  retain  the  entered  company  name  when  the  user  navigates  between  the  Profile  and  Review  steps.   
+Verify  that  the  entered  company  name  is  retained  after  navigating  to  Review  and  back.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+ Finance  1.  Open  Employment  &  Professional  Profile.  2.  Enter  Finance  in  Company  /  Division  field.  
+Company  /  Division  retains  Finance  after  navigating  to  Review  and  returning  to  the  Profile  step.   
+The  company  name  remained  unchanged  after  navigating  to  the  Review  step  and  returning  to  the  Profile  step.   
+Pass  Medium  The  Profile  page  retains  the  entered  company  name  after  navigation.  No  registration  is  submitted.   
+-  
+REQ-M4-02:  The  system  shall  reject  company  names  consisting  
+Verify  that  a  symbols-only  company  name  is  rejected  under  the  
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  
+123@!#  1.  Open  Employment  &  Professional  Profile.  2.  Enter  
+A  validation  message  appears  and  registration  is  blocked.   
+The  system  accepted  the  symbols-and  only  company  name  
+Fail  Medium  Registration  is  blocked.  No  employee  record  is  created.  The  form  
+-  
+PAGE 48
+8   
+entirely  of  symbols  and  display  a  validation  message.   
+proposed  validation  rule.   
+valid  test  data.  123@!#  in  Company  /  Division  field.  
+without  displaying  a  validation  message.   
+remains  available  for  correction.   
+TC-M4-003  REQ-M4-03:  The  Years  of  Professional  Experience  field  shall  accept  numeric  values  within  its  declared  range  of  0  to  60.   
+Verify  that  experience  within  the  permitted  range  of  0–60  is  accepted  during  submission.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+5  1.  Open  Employment  &  Professional  Profile.  2.  Enter  5  in  Years  of  Professional  Experience  field.  
+After  submission,  a  successful  registration  message  containing  an  Employee  ID  appears.   
+The  system  accepted  the  numeric  experience  value  and  displayed  a  successful  registration  message  after  submission.   
+Pass  High  Registration  is  completed  and  a  success  message  is  displayed.  The  test  employee  is  removed  after  verification.   
+-  
+REQ-M4-03:  The  Years  of  Professional  Experience  field  shall  prevent  nonnumeric  symbols  from  being  entered  or  retained.   
+Verify  that  experience  below  the  minimum  of  0  is  rejected  during  submission.   
+Boundary  Value  Analysis  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+-5  1.  Open  Employment  &  Professional  Profile.  2.  Enter  -5  in  Years  of  Professional  Experience  field.  
+A  validation  message  indicates  that  experience  is  outside  the  permitted  range  of  0–60 .  Registration  is  blocked.   
+The  experience  field  prevented  nonnumeric  symbols  from  being  entered.   
+Fail  High  The  experience  field  contains  no  nonnumeric  symbols.  No  registration  is  submitted.   
+-  
+TC-M4-004  REQ-M4-04:  The  Annual  Salary  /  Compensation  field  shall  
+Verify  that  numeric  salary  input  is  accepted  during  
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  
+5000  1.  Open  Employment  &  Professional  Profile.  
+After  submission,  a  successful  registration  message  
+The  system  accepted  the  numeric  salary  value  and  
+Valid  High  Registration  is  completed  and  a  success  message  is  
+-  
+PAGE 49
+9   
+accept  numeric  salary  values  for  registration  submission.   
+registration  submission.   
+valid  test  data.  2.  Enter  5000  in  Annual  Salary  /  Compensation  field.  
+containing  an  Employee  ID  appears.   
+displayed  a  successful  registration  message  after  submission.   
+displayed.  The  test  employee  is  removed  after  verification.   
+REQ-M4-04:  The  Annual  Salary  /  Compensation  field  shall  prevent  nonnumeric  symbols  from  being  entered  or  retained.   
+Verify  that  the  salary  field  prevents  or  removes  nonnumeric  input.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+Five  Thousand  
+1.  Open  Employment  &  Professional  Profile.  2.  Enter  Five  Thousand  in  Annual  Salary  /  Compensation  field.  
+A  validation  message  appears  and  registration  is  blocked.   
+The  salary  field  prevented  nonnumeric  symbols  from  being  entered.   
+Fail  Medium  The  salary  field  contains  no  nonnumeric  symbols.  No  registration  is  submitted.   
+-  
+TC-M4-005  REQ-M4-05:  The  system  shall  retain  the  entered  employee  bio  when  the  user  navigates  between  the  Profile  and  Review  steps.   
+Verify  that  multiline  bio  text  is  retained  after  navigating  to  Review  and  back.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+Software  engineer  with   5  years  of  experience.   
+1.  Open  Employment  &  Professional  Profile.  2.  Enter  Software  engineer  with  five  years  of  experience  in  Employee  Background  &  Short  Bio   field.  
+Both  biography  lines  and  the  line  break  remain  unchanged  after  navigating  to  Review  and  returning  to  the  Profile.   
+The  employee  bio  remained  unchanged  after  navigating  to  the  Review  step  and  returning  to  the  Profile  step.   
+Pass  Medium  The  Profile  page  retains  the  entered  employee  bio  after  navigation.  No  registration  is  submitted.   
+-  
+PAGE 50
+          fg   
+10   
+REQ-M4-05:  The  system  shall  reject  employee  bios  consisting  entirely  of  symbols  and  display  a  validation  message.   
+Verify  that  a  symbols-only  bio  is  rejected  under  the  proposed  validation  rule.   
+Equivalence  Partitioning  
+1.  HR  staff  is  logged  in.   2.   Steps  1–3  are  completed  with  valid  test  data.  
+Empty  1.  Open  Employment  &  Professional  Profile.  2.  Leave  the  Employee  Background  &  Short  Bio  field  empty.   
+A  bio  validation  message  appears  and  registration  is  blocked.   
+The  system  accepted  the  symbols  and  only  employee  bio  without  displaying  a  validation  message.   
+Fail  Medium  Registration  is  blocked.  No  employee  record  is  created.  The  form  remains  available  for  correction.   
+-  
+PAGE 51
+ Module  Name  Login  —  Authentication  &  Security   Test  Case  Description  Test  username/email  and  password  fields  using  valid  and  invalid  inputs.  Verify  login  validation,  incorrect  credentials  handling,  empty  field  validation,  and  secure  authentication  behaviour.   Tester  Name  Nursyasya  Aina  Binti  Anuar  Date  Tested  19/10/2026  
+Reviewed  By  Farah  Wahida  Binti  Faizu  Prerequisites  1.  Application  is  running.  2.  Chrome  browser  is  available.  3.  Login  page  is  accessible.  4.  A  registered  test  account  is  available  
+Test  Priority  High  Postrequisites  Log  out  after  testing  and  ensure  no  unnecessary  test  sessions  or  test  data  remain.   Version  1.0  Test  Type  Automated  (Cypress)  /  Manual             
+11   
+PAGE 52
+12   
+Test  Case  ID  
+Requirement  /  Test  Basis   
+Test  Scenario  /  Test  Objective   
+Test  Design  Technique   
+Preconditions   
+Test  Data  /  Inputs   
+Test  Steps  /  Procedure   
+Expected  Result   
+Actual  Result   
+Pass/Fail  Status   
+Priority  /  Risk   
+Postconditions   
+Defect  ID   
+TC-LOGIN-001  
+REQ-LOGIN-01:  Login  requires  email  and  password.  
+Verify  login  form  with  valid  data.  
+Equivalence  Partitioning  
+Common  preconditions  
+Valid:  hr.admin@nexcorp.com;  valid  password  
+1.  Enter  email  and  password.   2.  Click  Login.  
+Login  is  accepted;  home  page  is  displayed.  
+To  be  recorded  
+Not  executed  
+High  User  logged  in.  
+-  
+REQ-LOGIN-01:  Empty  email  and  password  must  be  rejected.  
+Verify  login  form  with  invalid  data.  
+Equivalence  Partitioning  
+Common  preconditions  
+Invalid:  blank  email;  blank  password  
+1.  Leave  email  and  password  empty.   2.  Click  Login.  
+Login  is  rejected;  validation  message  shown;  user  stays  on  login  page.  
+Login  rejected  as  expected.  
+Pass  High  No  session  created.  
+-  
+TC-LOGIN-002  
+REQ-LOGIN-02:  Registered  credentials  allow  login.  
+Verify  credentials  with  valid  data.  
+Equivalence  Partitioning  
+Common  preconditions  
+Valid:  hr.admin@nexcorp.com;  valid  password  
+1.  Enter  registered  email  and  correct  password.   2.  Click  Login.  
+Login  is  accepted.  (Valid  login  is  also  exercised  by  TC-LOGIN-
+To  be  recorded  
+Not  executed  
+High  User  logged  in.  
+-  
+PAGE 53
+13   
+005.)  REQ-LOGIN-02:  Unregistered  or  wrong  credentials  must  be  rejected.  
+Verify  credentials  with  invalid  data.  
+Equivalence  Partitioning  
+Common  preconditions  
+Invalid:  invalid.user@example.com;  WrongPass123  
+1.  Enter  unregistered  email  and  wrong  password.   2.  Click  Login.  
+Error  message  is  shown;  login  is  denied.  
+Login  denied  with  error  message.  
+Pass  High  No  session  created.  
+-  
+TC-LOGIN-003  
+REQ-LOGIN-03:  Normal  text  input  is  processed  normally.  
+Verify  login  input  with  valid  data.  
+Error  Guessing  
+Common  preconditions  
+Valid:  hr.admin@nexcorp.com;  valid  password  
+1.  Enter  registered  email  and  correct  password.   2.  Click  Login.  
+Input  is  processed  as  normal  text;  login  is  accepted.  
+To  be  recorded  
+Not  executed  
+High  User  logged  in.  
+-  
+REQ-LOGIN-03:  SQL-like  input  must  not  authenticate.  
+Verify  login  input  with  invalid  data.  
+Error  Guessing  
+Common  preconditions  
+Invalid:  '  OR  '1'='1'  --  in  email  and  password  
+1.  Enter  SQL-like  strings  in  email  and  password.   2.  Click  Login.  
+Authentication  fails;  user  is  not  logged  in.  
+User  was  not  authenticated.  
+Pass  High  No  session  created.  
+-  
+PAGE 54
+14   
+TC-LOGIN-004  
+REQ-LOGIN-04:  Password  field  must  be  masked.  
+Verify  password  field  with  valid  data.  
+Use  Case  Testing  
+Common  preconditions  
+Valid:  Test@1234  
+1.  Type  password.   2.  Inspect  field  type.  
+Field  is  type="password";  characters  are  hidden.  
+Password  field  was  masked.  
+Pass  Medium  No  change.  
+-  
+REQ-LOGIN-04:  Password  must  never  be  shown  as  plain  text.  
+Verify  password  field  with  invalid  condition.  
+Use  Case  Testing  
+Common  preconditions  
+Invalid:  field  shows  characters  as  plain  text  
+1.  Type  password.   2.  Check  characters  are  not  visible.  
+No  plain-text  password  is  visible.  (Covered  by  the  valid  execution  above.)  
+To  be  recorded  
+Not  executed  
+Medium  No  change.  
+-  
+TC-LOGIN-005  
+REQ-LOGIN-05:  Valid  credentials  create  a  session.  
+Verify  login  with  valid  data.  
+State  Transition  Testing  
+Common  preconditions;  localStorage  cleared  
+Valid:  hr.admin@nexcorp.com;  valid  password  
+1.  Enter  registered  email  and  correct  password.   2.  Click  Login.  
+Login  succeeds;  session  is  established.  
+Login  succeeded  (implied:  logged-in  email  was  read  after  login).  
+Pass  High  User  logged  in.  
+-  
+PAGE 55
+15   
+REQ-LOGIN-05:  Authenticated  identity  must  not  be  persisted  in  localStorage.  
+Verify  browser  storage  after  login  (security  check).  
+State  Transition  Testing  
+Common  preconditions;  user  logged  in  
+Invalid:  stored  identity  hr.admin@nexcorp.com;  expected  null  
+1.  Log  in  with  valid  credentials.   2.  Inspect  localStorage  for  the  identity  key.  
+No  authenticated  identity  is  stored  (value  is  null).  
+FAILED:  AssertionError  –  expected  'hr.admin@nexcorp.com'  to  be  null  (login_security.cy.js:66).  Email  is  persisted  in  localStorage.  
+Fail  High  Identity  exposed  in  browser  storage.  
+DEF-001  
+TC-LOGIN-006  
+REQ-LOGIN-06:  Logged-in  user  can  open  the  home  page.  
+Verify  home  page  access  with  valid  data.  
+State  Transition  Testing  
+Common  preconditions;  user  logged  in  
+Valid:  direct  URL  of  home  page  while  logged  in  
+1.  Log  in.   2.  Open  home  page  URL.  
+Home  page  is  displayed.  
+To  be  recorded  
+Not  executed  
+High  User  remains  logged  in.  
+-  
+PAGE 56
+           
+16   
+REQ-LOGIN-06:  Home  page  requires  authentication.  
+Verify  home  page  access  with  invalid  data.  
+State  Transition  Testing  
+Common  preconditions;  user  logged  out  
+Invalid:  direct  URL  of  home  page  while  logged  out  
+1.  Visit  home  page  URL  directly.   2.  Observe  result.  
+User  is  redirected  to  login;  home  page  content  is  not  shown.  
+Access  blocked;  redirected  to  login.  
+Pass  High  User  remains  logged  out.  
+-  
+PAGE 57
+Module  Name  Corporate  Credentials  &  Security   Test  Case  Description  Test  username,  password,  confirm  password,  security  question,  security  answer,  and  two-factor  authentication  (2FA)  using  valid  and  invalid  inputs.  Verify  field  validation,  password  matching,  and  navigation  behaviour.   Tester  Name  Nursyasya  Aina  Binti  Anuar  Date  Tested  19/10/2026  
+Reviewed  By  Farah  Wahida  Binti  Faizu  Prerequisites  1.  Application  is  running.  2.  Chrome  browser  is  available.  3.  Employee  registration  page  is  accessible.  4.  Step  1  contains  valid  required  information.  5.  Navigate  to  Step  2:  Corporate  Credentials  Test  Priority  High  Postrequisites  Record  all  test  results  and  remove  any  unnecessary  test  data  created  during  testing.   Version  1.0  Test  Type  Automated  (Cypress)  /  Manual            
+17   
+PAGE 58
+18   
+Test  Case  ID  
+Requirement  /  Test  Basis   
+Test  Scenario  /  Test  Objective   
+Test  Design  Technique   
+Preconditions   
+Test  Data  /  Inputs   
+Test  Steps  /  Procedure   
+Expected  Result   
+Actual  Result   
+Pass/Fail  Status   
+Priority  /  Risk   
+Postconditions   
+Defect  ID   
+TC-SEC-001  
+REQ-SEC-01:  Corporate  username  is  accepted.  
+Verify  corporate  username  with  valid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  corporate  credentials  step  displayed  
+Valid:  alex.tan  
+1.  Enter  corporate  username.  
+Username  is  accepted;  no  error  shown.  
+Username  accepted.  
+Pass  Medium  Username  retained.  
+-  
+REQ-SEC-01:  Invalid  corporate  username  must  be  rejected.  
+Verify  corporate  username  with  invalid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  corporate  credentials  step  displayed  
+Invalid:  blank  username  
+1.  Leave  username  empty.   2.  Click  Next.  
+Validation  identifies  invalid  username;  progress  is  blocked.  
+To  be  recorded  
+Not  executed  
+Medium  No  progress.  
+-  
+TC-SEC-002  
+REQ-SEC-02:  System  password  must  be  masked.  
+Verify  system  password  with  valid  data.  
+Use  Case  Testing  
+Common  preconditions;  corporate  credentials  step  displayed  
+Valid:  Pass@1234  
+1.  Type  system  password.   2.  Inspect  field  type.  
+Field  is  type="password";  characters  are  hidden.  
+Password  field  was  masked.  
+Pass  Medium  No  change.  
+-  
+REQ-SEC-0 Verify  Use  Case  Common  Invalid:  1.  Type  No  To  be  Not  Medium  No  -  
+PAGE 59
+19   
+2:  Password  must  never  be  shown  as  plain  text.  
+system  password  with  invalid  condition.  
+Testing  preconditions;  corporate  credentials  step  displayed  
+field  shows  characters  as  plain  text  
+password.   2.  Check  characters  are  not  visible.  
+plain-text  password  is  visible.  (Covered  by  the  valid  execution  above.)  
+recorded  executed  change.  
+TC-SEC-003  
+REQ-SEC-03:  Matching  password  and  confirmation  are  accepted.  
+Verify  password  confirmation  with  valid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  Step  2  reachable  
+Valid:  Pass@1234;  confirm  Pass@1234  
+1.  Enter  password  and  identical  confirmation.   2.  Click  Next.  
+Passwords  match;  user  can  proceed.  
+To  be  recorded  
+Not  executed  
+High  Credentials  retained.  
+-  
+REQ-SEC-03:  Mismatched  passwords  must  be  rejected.  
+Verify  password  confirmation  with  invalid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  Step  2  reachable  
+Invalid:  Pass@1234;  confirm  Pass@4321  
+1.  Enter  password  and  different  confirmation.   2.  Click  Next.   3.  Check  Step  2  is  
+Mismatch  error  is  shown;  user  cannot  proceed.  
+FAILED:  timed  out  after  4000  ms  –  expected  #step-2.step-content  to  have  class  "active"  
+Fail  High  Mismatch  validation  not  confirmed.  
+DEF-002  
+PAGE 60
+20   
+active  and  mismatch  error  shown.  
+(corporate_security.cy.js:60).  Step  2  was  not  reached,  so  the  mismatch  check  was  not  verified.  TC-SEC-004  
+REQ-SEC-04:  A  strong  password  is  accepted.  
+Verify  password  strength  with  valid  data.  
+Boundary  Value  Analysis  
+Common  preconditions;  Step  2  reachable  
+Valid:  Pass@1234;  confirm  Pass@1234  
+1.  Enter  strong  password  and  confirmation.   2.  Click  Next.  
+Password  is  accepted;  user  can  proceed.  
+To  be  recorded  
+Not  executed  
+High  Credentials  retained.  
+-  
+ REQ-SEC-04:  Weak  passwords  must  be  rejected.  
+Verify  password  strength  with  invalid  data.  
+Boundary  Value  Analysis  
+Common  preconditions;  Step  2  reachable  
+Invalid:  123;  confirm  123  
+1.  Enter  weak  password  and  matching  confirmation.  
+Weak-password  error  is  shown;  user  cannot  proceed.  
+FAILED:  timed  out  after  4000  ms  –  expected  #step-2.step-conten
+Fail  High  Weak-password  validation  not  confirmed.  
+DEF-003  
+PAGE 61
+21   
+ 2.  Click  Next.   3.  Check  Step  2  is  active  and  strength  error  shown.  
+t  to  have  class  "active"  (corporate_security.cy.js:75).  Step  2  was  not  reached,  so  the  weak-password  check  was  not  verified.  TC-SEC-005  
+REQ-SEC-05:  User  can  select  a  security  question.  
+Verify  security  question  with  valid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  corporate  credentials  step  displayed  
+Valid:  first  available  option  
+1.  Open  security  question  list.   2.  Select  an  option.  
+Selected  question  is  shown  in  the  field.  
+Question  selection  worked.  
+Pass  Medium  Question  retained.  
+-  
+REQ-SEC-05:  A  security  question  
+Verify  security  question  with  
+Equivalence  Partitioning  
+Common  preconditions;  corporate  
+Invalid:  no  option  selected  
+1.  Leave  question  unselected.  
+Validation  identifies  missing  question;  
+To  be  recorded  
+Not  executed  
+Medium  No  progress.  
+-  
+PAGE 62
+22   
+must  be  selected.  
+invalid  data.  
+credentials  step  displayed  
+ 2.  Click  Next.  
+progress  is  blocked.  
+TC-SEC-006  
+REQ-SEC-06:  Security  answer  is  accepted.  
+Verify  security  answer  with  valid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  corporate  credentials  step  displayed;  question  selected  
+Valid:  Blue  1.  Enter  security  answer.  
+Answer  is  accepted  and  retained.  
+Answer  accepted.  
+Pass  Medium  Answer  retained.  
+-  
+REQ-SEC-06:  Empty  security  answer  must  be  rejected.  
+Verify  security  answer  with  invalid  data.  
+Equivalence  Partitioning  
+Common  preconditions;  corporate  credentials  step  displayed;  question  selected  
+Invalid:  blank  answer  
+1.  Leave  answer  empty.   2.  Click  Next.  
+Validation  identifies  missing  answer;  progress  is  blocked.  
+To  be  recorded  
+Not  executed  
+Medium  No  progress.  
+-  
+TC-SEC-007  
+REQ-SEC-07:  2FA  can  be  enabled  and  
+Verify  2FA  toggle  with  valid  transitions.  
+State  Transition  Testing  
+Common  preconditions;  corporate  credential
+Valid:  enable  2FA,  then  disable  2FA  
+1.  Enable  2FA.   2.  Verify  enabled.   3.  Disable  
+2FA  changes  to  enabled,  then  to  disabled.  
+2FA  toggled  correctly.  
+Pass  Medium  2FA  disabled.  
+-  
+PAGE 63
+23   
+disabled.  s  step  displayed;  2FA  initially  off  
+2FA.   4.  Verify  disabled.  
+REQ-SEC-07:  2FA  state  must  change  correctly  on  every  click.  
+Verify  2FA  toggle  with  invalid  transition.  
+State  Transition  Testing  
+Common  preconditions;  corporate  credentials  step  displayed  
+Invalid:  state  does  not  change  after  click  
+1.  Click  2FA  toggle.   2.  Check  state  changed.  
+State  changes  on  each  click;  no  stuck  state.  
+To  be  recorded  
+Not  executed  
+Medium  2FA  state  unchanged  if  fault.  
+-  
+TC-SEC-008  
+REQ-SEC-08:  Normal  text  input  is  accepted.  
+Verify  text  input  with  valid  data.  
+Error  Guessing  
+Common  preconditions;  corporate  credentials  step  displayed  
+Valid:  John  Smith  
+1.  Enter  normal  text.   2.  Continue.  
+Input  is  accepted  and  displayed  as  text.  
+To  be  recorded  
+Not  executed  
+High  Input  retained.  
+-  
+REQ-SEC-08:  XSS  input  must  be  handled  safely.  
+Verify  text  input  with  invalid  data.  
+Error  Guessing  
+Common  preconditions;  corporate  credentials  step  displayed  
+Invalid:  <script>alert('XSS')</script>  
+1.  Enter  script  payload.   2.  Continue.   3.  Observe  page.  
+Script  is  not  executed;  input  is  escaped  or  rejected.  
+No  script  executed;  input  handled  safely.  
+Pass  High  No  script  executed.  
+-  
+PAGE 64
+ 
+24   
+TC-SEC-009  
+REQ-SEC-09:  Normal  text  input  is  accepted.  
+Verify  text  input  with  valid  data.  
+Error  Guessing  
+Common  preconditions;  corporate  credentials  step  displayed  
+Valid:  John  Smith  
+1.  Enter  normal  text.   2.  Continue.  
+Input  is  accepted  and  displayed  as  text.  
+To  be  recorded  
+Not  executed  
+High  Input  retained.  
+-  
+REQ-SEC-09:  SQL  injection  input  must  be  treated  as  plain  text.  
+Verify  text  input  with  invalid  data.  
+Error  Guessing  
+Common  preconditions;  corporate  credentials  step  displayed  
+Invalid:  '  OR  '1'='1';  DROP  TABLE  users;--  
+1.  Enter  SQL-like  string.   2.  Continue.   3.  Observe  result.  
+Input  is  handled  as  plain  text;  no  error  or  data  impact.  
+Input  handled  as  plain  text.  
+Pass  High  No  data  impact.  
+-  
+PAGE 65
+ Module  Name  Employee  Registration  Step  3  and  Staff  Sign  Up  Test  Case  Description  
+Test  Address  input  handling  and  Staff  Sign-up  validation  and  security.   
+Tester  Name  Uswatul  Hasanah  Binti  Mathali   Date  Tested  28-Oct-2026   
+Reviewed  By  Farah  Wahida  Prerequisites  
+1.  Application  running  at  http://127.0.0.1:5500.  2.  Cypress  16.1.0  installed.  3.  Browser  storage  cleared  before  each  test.  4.  Address  tests  use  a  seeded  session  and  mocked  registration  APIs.   Test  Priority  High  /  Medium  depending  on  the  test  case   Postrequisites  Clear  test  browser  storage  after  testing.  
+Version  1.0  Test  Type  Manual  and  automated  functional  testing  using  Cypress   
+   
+25   
+Test  Case  ID  
+Requirement  /  Test  Basis   
+Test  Scenario  /  Test  Objective   
+Test  Design  Technique   
+Preconditions   
+Test  Data  /  Inputs   
+Test  Steps  /  Procedure   
+Expected  Result   
+Actual  Result   
+Pass/Fail  Status   
+Priority  /  Risk   
+Postconditions   
+Defect  ID   
+TC-ADDRS-001    
+REQ-ADDRS-01:  Street  Line  1  must  be  included  correctly  in  the  
+Check  Street  Line  1  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  
+Valid:  Street  Line  1:  123  Main  Street  
+1.  Fill  address  baseline.  2.  Submit  with  valid  required  
+street1  is  included  unchanged  in  both  mocked  requests.  
+Passed:  TC-ADDRS-001  valid  field  test;  Address  Next  
+Passed  Medium  Mocked  registration  completed.  
+None  
+PAGE 66
+26   
+registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+and  4.  fields.  opened  Step  4;  both  mocked  request  payloads  matched  and  success  appeared.  
+REQ-ADDRS-01:  Street  Line  1  must  be  included  correctly  in  the  registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+Check  Street  Line  1  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  and  4.  
+Invalid:  Street  Line  1:  123  Main  Street<>!  
+1.  Fill  valid  address  baseline.   2.  Replace  target  field  with  stated  invalid  value.   3.  Submit  using  valid  required  fixtures.  
+Show  validation  failure  and  block  both  registration  requests.  
+Passed:  TC-ADDRS-001  rejected  the  invalid  input  at  Address  Next  and  final  Submit;  no  registration  requests  sent.  
+Passed  Medium  Invalid  submission  blocked;  no  request  sent.  
+None  
+PAGE 67
+27   
+TC-ADDRS-002    
+REQ-ADDRS-02:  Street  Line  2  must  be  included  correctly  in  the  registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+Check  Street  Line  2  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  and  4.  
+Valid:  Street  Line  2:  Apt  4B  
+1.  Fill  address  baseline.   2.  Submit  with  valid  required  fields.  
+street2  is  included  unchanged  in  both  mocked  requests.  
+Passed:  TC-ADDRS-002  valid  field  test;  Address  Next  opened  Step  4;  both  mocked  request  payloads  matched  and  success  appeared.  
+Passed  Medium  Mocked  registration  completed.  
+None  
+REQ-ADDRS-02:  Street  Line  2  must  be  included  correctly  in  the  registration  request  when  provided;  the  field  is  optional.  
+Check  Street  Line  2  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  and  4.  
+Invalid:  Street  Line  2:  Apt  4B<>!  
+1.  Fill  valid  address  baseline.   2.  Replace  target  field  with  stated  invalid  value.   3.  Submit  using  valid  required  fixtures.  
+Show  validation  failure  and  block  both  registration  requests.  
+Passed:  TC-ADDRS-002  rejected  the  invalid  input  at  Address  Next  and  final  Submit;  no  registration  requests  
+Passed  Medium  Invalid  submission  blocked;  no  request  sent.  
+None  
+PAGE 68
+28   
+New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+sent.  
+TC-ADDRS-003    
+REQ-ADDRS-03:  City  must  be  included  correctly  in  the  registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+Check  City  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  and  4.  
+Valid:  City:  Springfield  
+1.  Fill  address  baseline.   2.  Submit  with  valid  required  fields.  
+city  is  included  unchanged  in  both  mocked  requests.  
+Passed:  TC-ADDRS-003  valid  field  test;  Address  Next  opened  Step  4;  both  mocked  request  payloads  matched  and  success  appeared.  
+Passed  Medium  Mocked  registration  completed.  
+None  
+REQ-ADDRS-03:  City  must  be  included  correctly  in  the  
+Check  City  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  
+Invalid:  City:  Springfield<>!  
+1.  Fill  valid  address  baseline.  2.  Replace  target  field  with  stated  
+Show  validation  failure  and  block  both  registration  requests.  
+Passed:  TC-ADDRS-003  rejected  the  invalid  input  at  
+Passed  Medium  Invalid  submission  blocked;  no  request  sent.  
+None  
+PAGE 69
+29   
+registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+and  4.  invalid  value.  3.  Submit  using  valid  required  fixtures.  
+Address  Next  and  final  Submit;  no  registration  requests  sent.  
+TC-ADDRS-004    
+REQ-ADDRS-04:  State  or  Province  must  be  included  correctly  in  the  registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  
+Check  State  Province  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  and  4.  
+Valid:  State:  OR  
+1.  Fill  address  baseline.   2.  Submit  with  valid  required  fields.  
+state  is  included  unchanged  in  both  mocked  requests.  
+Passed:  TC-ADDRS-004  valid  field  test;  Address  Next  opened  Step  4;  both  mocked  request  payloads  matched  and  success  appeared.  
+Passed  Medium  Mocked  registration  completed.  
+None  
+PAGE 70
+  
+30   
+>  and  !.  REQ-ADDRS-04:  State  or  Province  must  be  included  correctly  in  the  registration  request  when  provided;  the  field  is  optional.  New  requested  validation:  reject  the  symbols  <,  >  and  !.  
+Check  State  Province  input  
+Equivalence  Partitioning  
+Seed  session;  use  valid  required  fields  in  Steps  1,  2  and  4.  
+Invalid:  State:  OR<>!  
+1.  Fill  valid  address  baseline.   2.  Replace  target  field  with  stated  invalid  value.   3.  Submit  using  valid  required  fixtures.  
+Show  validation  failure  and  block  both  registration  requests.  
+Passed:  TC-ADDRS-004  rejected  the  invalid  input  at  Address  Next  and  final  Submit;  no  registration  requests  sent.  
+Passed  Medium  Invalid  submission  blocked;  no  request  sent.  
+None  
+PAGE 71
+  
+31   
+Test  Case  ID  
+Requirement  /  Test  Basis   
+Test  Scenario  /  Test  Objective   
+Test  Design  Technique   
+Preconditions   
+Test  Data  /  Inputs   
+Test  Steps  /  Procedure   
+Expected  Result   
+Actual  Result   
+Pass/Fail  Status   
+Priority  /  Risk   
+Postconditions   
+Defect  ID   
+TC-SU-001    
+REQ-SU-01:  Full  name  must  not  be  empty.  
+Accept  valid  and  reject  invalid  Full  Name  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  baseline.  
+Valid:  Full  Name:  Test  User  
+1.  Fill  stated  data  with  baseline.   2.  Click  Create  HR  Account.  
+Success  feedback;  redirect  to  login.html.  
+Passed  in  TC-SU-001;  shared  registration  execution.  
+Passed  Medium  One  test  account  created.  
+None  
+REQ-SU-01:  Full  name  must  not  be  empty.  
+Accept  valid  and  reject  invalid  Full  Name  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  baseline.  
+Invalid:  Full  Name:  empty  
+1.  Fill  stated  override  with  baseline.   2.  Click  Create  HR  Account.  
+Full  name  is  required.  No  account  stored.  
+Passed  in  TC-SU-002;  expected  error  and  no  stored  account  assertions  passed.  
+Passed  Medium  No  account  created.  
+None  
+TC-SU-002    
+REQ-SU-02:  Corporate  email  must  have  a  valid  email  format.  
+Accept  valid  and  reject  invalid  Corporate  Email  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  
+Valid:  Email:  member3@example.com  
+1.  Fill  stated  data  with  baseline.  2.  Click  Create  HR  Account.  
+Success  feedback;  redirect  to  login.html.  
+Passed  in  TC-SU-001;  shared  registration  execution.  
+Passed  Medium  One  test  account  created.  
+None  
+PAGE 72
+32   
+baseline.  REQ-SU-02:  Corporate  email  must  have  a  valid  email  format.  
+Accept  valid  and  reject  invalid  Corporate  Email  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  baseline.  
+Invalid:  Email:  invalid-email  
+1.  Fill  stated  override  with  baseline.  2.  Click  Create  HR  Account.  
+Enter  a  valid  corporate  email  address.  No  account  stored.  
+Passed  in  TC-SU-003;  expected  error  and  no  stored  account  assertions  passed.  
+Passed  Medium  No  account  created.  
+None  
+TC-SU-003    
+REQ-SU-03:  Password  must  contain  at  least  6  characters.  
+Accept  valid  and  reject  invalid  Password  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  baseline.  
+Valid:  Password:  abc123;  Confirm:  abc123  
+1.  Fill  stated  data  with  baseline.   2.  Click  Create  HR  Account.  
+Success  feedback;  redirect  to  login.html.  
+Passed  in  TC-SU-006;  shared  registration  execution.  
+Passed  Medium  One  test  account  created.  
+None  
+REQ-SU-03:  Password  must  contain  at  least  6  characters.  
+Accept  valid  and  reject  invalid  Password  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  baseline.  
+Invalid:  Password:  abc12;  Confirm:  abc12  
+1.  Fill  stated  override  with  baseline.   2.  Click  Create  HR  Account.  
+Password  must  be  at  least  6  characters.  No  account  stored.  
+Passed  in  TC-SU-004;  expected  error  and  no  stored  account  assertions  passed.  
+Passed  Medium  No  account  created.  
+None  
+TC-SU-004    
+REQ-SU-04:  Confirm  Password  must  match  
+Accept  valid  and  reject  invalid  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  
+Valid:  Confirm:  Pass1234;  Password:  
+1.  Fill  stated  data  with  baseline.  
+Success  feedback;  redirect  to  login.html.  
+Passed  in  TC-SU-001;  shared  registration  
+Passed  Medium  One  test  account  created.  
+None  
+PAGE 73
+33   
+Password.  Confirm  Password  
+remaining  fields  use  valid  baseline.  
+Pass1234  2.  Click  Create  HR  Account.  
+execution.  
+REQ-SU-04:  Confirm  Password  must  match  Password.  
+Accept  valid  and  reject  invalid  Confirm  Password  
+Equivalence  Partitioning  
+Open  signup.html;  storage  cleared;  remaining  fields  use  valid  baseline.  
+Invalid:  Confirm:  Pass9999;  Password:  Pass1234  
+1.  Fill  stated  override  with  baseline.   2.  Click  Create  HR  Account.  
+Passwords  do  not  match.  No  account  stored.  
+Passed  in  TC-SU-005;  expected  error  and  no  stored  account  assertions  passed.  
+Passed  Medium  No  account  created.  
+None  
+TC-SU-005  REQ-SU-05:  Registered  email  must  be  unique.  
+Reject  duplicate  email.  
+Equivalence  Partitioning  
+Existing  member3@example.com  account  seeded.  
+Invalid:  member3@example.com  already  registered;  other  fields  valid.  
+Enter  baseline  signup  with  existing  email;  submit.  
+Duplicate  email  message;  stored  user  count  stays  one.  
+Passed  in  latest  terminal  Sign-up  test  M3-SIGN-  007.  
+Passed  High  No  duplicate  account.  
+None  
+TC-SU-006  REQ-SU-06:  Password  and  confirmation  inputs  must  be  masked.  
+Check  both  password  field  types.  
+Security  Testing  
+Open  signup.html.  
+Valid:  Password  Pass1234;  Confirm  Pass1234.  
+Type  both  values;  inspect  input  types.  
+Both  inputs  have  type  password.  
+Passed  in  latest  terminal  Sign-up  test  M3-SIGN-  008.  
+Passed  High  No  account  created.  
+None  
+TC-SU-007  REQ-SU-07:  Plaintext  
+Check  credential  
+Security  Testing  
+Browser  storage  
+Invalid  storage  
+Register  baseline  
+Plaintext  Pass1234  
+Failed  in  latest  
+Failed  High  Plaintext  credential  
+DEF-SU-001  
+PAGE 74
+ 
+34   
+passwords  must  not  persist  in  browser  storage.  
+storage  after  valid  signup.  
+cleared.  state:  password  Pass1234  readable;  form  inputs  valid.  
+account;  inspect  users  localStorage.  
+absent  from  storage.  
+terminal  Sign-up  test  M3-SIGN-  009:  users  storage  included  Pass1234.  
+remains  in  browser  storage.  
+TC-SU-008  REQ-SU-08:  Submitted  script  text  must  not  execute  immediately.  
+Check  immediate  script  nonexecution.  
+Security  Testing  
+Browser  storage  cleared;  alert  stub  installed.  
+Security  payload:  Name  <script>alert(1)</script>;  remaining  fields  valid.  
+Submit  signup  payload;  check  alert  and  message.  
+No  alert;  visible  feedback.  This  does  not  prove  downstream  XSS  safety.  
+Passed  in  latest  terminal  Sign-up  test  M3-SIGN-  010.  
+Passed  High  Account  created  with  payload  name.  
+None  
+PAGE 75
+ 
+35   

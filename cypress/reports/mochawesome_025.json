@@ -1,0 +1,265 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 8,
+    "passes": 2,
+    "pending": 0,
+    "failures": 6,
+    "start": "2026-11-24T04:33:41.781Z",
+    "end": "2026-11-24T04:34:14.379Z",
+    "duration": 32598,
+    "testsRegistered": 8,
+    "passPercent": 25,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d2118833-f5a6-4228-aa8b-8d0e4bdc7db0",
+      "title": "",
+      "fullFile": "cypress\\e2e\\reported_failures.cy.js",
+      "file": "cypress\\e2e\\reported_failures.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+          "title": "Reported failing test designs: NexCorp HR portal",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "TC-M4-001 / REQ-M4-06 rejects occupation titles with no letters",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-M4-001 / REQ-M4-06 rejects occupation titles with no letters",
+              "timedOut": null,
+              "duration": 6932,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "submitProfileWith('#occupation', '123@!#');\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Occupation');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/reported_failures.cy.js:43:7)",
+                "diff": null
+              },
+              "uuid": "e43032f0-b1e9-4af1-a702-a4003f1c4e90",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-002 / REQ-M4-07 rejects company names with no letters",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-M4-002 / REQ-M4-07 rejects company names with no letters",
+              "timedOut": null,
+              "duration": 5584,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "submitProfileWith('#company', '123@!#');\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Company');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/reported_failures.cy.js:50:7)",
+                "diff": null
+              },
+              "uuid": "1cdd7dd0-ec0e-40a1-bbdd-11ec390f6814",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-003 / REQ-M4-03 rejects experience below the minimum",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-M4-003 / REQ-M4-03 rejects experience below the minimum",
+              "timedOut": null,
+              "duration": 5568,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "submitProfileWith('#experience', '-5');\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'experience');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/reported_failures.cy.js:57:7)",
+                "diff": null
+              },
+              "uuid": "d232704b-d2d7-4d3f-b262-241ee956cf6f",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-004 / REQ-M4-04 does not accept nonnumeric annual salary",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-M4-004 / REQ-M4-04 does not accept nonnumeric annual salary",
+              "timedOut": null,
+              "duration": 1263,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "visitEmployeeForm();\nadvanceToProfile();\ncy.get('#annualIncome').then($input => {\n  // HTML number controls may discard nonnumeric characters while typing.\n  expect($input[0].type, 'salary field HTML type').to.equal('number');\n});\ncy.get('#annualIncome').type('Five Thousand');\ncy.get('#annualIncome').should('have.value', '');",
+              "err": {},
+              "uuid": "acb1d0ff-bf61-4f0a-bd8e-f454af841483",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-M4-005 / REQ-M4-08 rejects a bio containing no letters",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-M4-005 / REQ-M4-08 rejects a bio containing no letters",
+              "timedOut": null,
+              "duration": 5555,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "submitProfileWith('#bio', '!@#$%^');\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'bio');",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected '<div#status-message.success>' to have class 'failure'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/reported_failures.cy.js:75:7)",
+                "diff": null
+              },
+              "uuid": "ff799727-d945-40d0-ae6d-143c346543df",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-LOGIN-005 / REQ-LOGIN-06 does not persist the login identity in localStorage",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-LOGIN-005 / REQ-LOGIN-06 does not persist the login identity in localStorage",
+              "timedOut": null,
+              "duration": 662,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(`${baseUrl}/login.html`, {\n  onBeforeLoad(win) {\n    win.localStorage.clear();\n    win.sessionStorage.clear();\n  }\n});\ncy.get('#loginEmail').type('hr.admin@nexcorp.com');\ncy.get('#loginPassword').type('AdminPassword123!');\ncy.get('[data-cy=\"btn-login\"]').click();\ncy.get('[data-cy=\"login-message\"]').should('contain.text', 'Credentials verified');\ncy.window().its('sessionStorage.currentUser').should('eq', 'hr.admin@nexcorp.com');\ncy.window().then(win => {\n  expect(win.localStorage.getItem('currentUser'), 'login identity in localStorage').to.equal(null);\n});",
+              "err": {
+                "message": "AssertionError: login identity in localStorage: expected 'hr.admin@nexcorp.com' to equal null",
+                "estack": "AssertionError: login identity in localStorage: expected 'hr.admin@nexcorp.com' to equal null\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/reported_failures.cy.js:92:91)\n    at getRet (http://localhost:3000/__cypress/runner/cypress_runner.js:122309:22)\n    at tryCatcher (http://localhost:3000/__cypress/runner/cypress_runner.js:1776:23)\n    at Promise.attempt.Promise.try (http://localhost:3000/__cypress/runner/cypress_runner.js:4284:29)\n    at Context.thenFn (http://localhost:3000/__cypress/runner/cypress_runner.js:122321:66)\n    at Context.then (http://localhost:3000/__cypress/runner/cypress_runner.js:122570:21)",
+                "diff": null
+              },
+              "uuid": "0dbc45f9-7aeb-4af3-b17d-d16987586417",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-SEC-003 / REQ-SEC-03 blocks submission when employee passwords mismatch",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-SEC-003 / REQ-SEC-03 blocks submission when employee passwords mismatch",
+              "timedOut": null,
+              "duration": 4026,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', /\\/api\\/(v1\\/)?register$/, {\n  statusCode: 201,\n  body: {\n    message: 'Employee successfully registered',\n    employeeId: 'EMP-TEST-002'\n  }\n}).as('shouldNotSubmit');\nvisitEmployeeForm();\ncy.get('#firstName').type('Report');\ncy.get('#lastName').type('Tester');\ncy.get('#email').type(`mismatch.${Date.now()}@example.com`);\ncy.get('[data-cy=\"btn-next-1\"]').click();\ncy.get('#password').type('Pass@1234');\ncy.get('#confirmPassword').type('Pass@4321');\ncy.get('[data-cy=\"btn-next-2\"]').click();\ncy.get('[data-cy=\"btn-next-3\"]').click();\ncy.get('#terms').check();\ncy.get('[data-cy=\"btn-next-4\"]').click();\ncy.get('[data-cy=\"btn-submit-final\"]').click();\ncy.get('[data-cy=\"api-result-box\"]').should('have.class', 'failure').and('contain.text', 'Validation Error');\ncy.get('[data-cy=\"page-title-2\"]').should('be.visible');\ncy.get('[data-cy=\"err-confirm-password\"]').should('be.visible');\ncy.get('@shouldNotSubmit.all').should('have.length', 0);",
+              "err": {},
+              "uuid": "22e09188-2640-49c6-b035-547e46d42e32",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-SU-007 / REQ-SU-07 does not store a plaintext signup password",
+              "fullTitle": "Reported failing test designs: NexCorp HR portal TC-SU-007 / REQ-SU-07 does not store a plaintext signup password",
+              "timedOut": null,
+              "duration": 951,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const email = `report.signup.${Date.now()}@example.com`;\nconst password = 'Pass1234';\ncy.visit(`${baseUrl}/signup.html`, {\n  onBeforeLoad(win) {\n    win.localStorage.clear();\n    win.sessionStorage.clear();\n  }\n});\ncy.get('#signupName').type('Report Signup User');\ncy.get('#signupEmail').type(email);\ncy.get('#signupPassword').type(password);\ncy.get('#signupConfirm').type(password);\ncy.get('[data-cy=\"btn-signup\"]').click();\ncy.get('[data-cy=\"signup-message\"]').should('contain.text', 'Account created successfully');\ncy.window().then(win => {\n  const users = JSON.parse(win.localStorage.getItem('users') || '[]');\n  const createdUser = users.find(user => user.email === email);\n  expect(createdUser, 'newly registered user').to.exist;\n  expect(createdUser.password, 'plaintext password in browser storage').not.to.equal(password);\n});",
+              "err": {
+                "message": "AssertionError: plaintext password in browser storage: expected 'Pass1234' to not equal 'Pass1234'",
+                "estack": "AssertionError: plaintext password in browser storage: expected 'Pass1234' to not equal 'Pass1234'\n    at Context.eval (webpack://user-data-testing-system/./cypress/e2e/reported_failures.cy.js:140:83)\n    at getRet (http://localhost:3000/__cypress/runner/cypress_runner.js:122309:22)\n    at tryCatcher (http://localhost:3000/__cypress/runner/cypress_runner.js:1776:23)\n    at Promise.attempt.Promise.try (http://localhost:3000/__cypress/runner/cypress_runner.js:4284:29)\n    at Context.thenFn (http://localhost:3000/__cypress/runner/cypress_runner.js:122321:66)\n    at Context.then (http://localhost:3000/__cypress/runner/cypress_runner.js:122570:21)",
+                "diff": ""
+              },
+              "uuid": "1d98a4a9-527a-4616-88d6-55b8b894b45f",
+              "parentUUID": "3c28afba-6855-4ee8-970f-e72791b58a5d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "acb1d0ff-bf61-4f0a-bd8e-f454af841483",
+            "22e09188-2640-49c6-b035-547e46d42e32"
+          ],
+          "failures": [
+            "e43032f0-b1e9-4af1-a702-a4003f1c4e90",
+            "1cdd7dd0-ec0e-40a1-bbdd-11ec390f6814",
+            "d232704b-d2d7-4d3f-b262-241ee956cf6f",
+            "ff799727-d945-40d0-ae6d-143c346543df",
+            "0dbc45f9-7aeb-4af3-b17d-d16987586417",
+            "1d98a4a9-527a-4616-88d6-55b8b894b45f"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 30541,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true,
+        "reportPageTitle": "Assignment 1 - Cypress Test Report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
