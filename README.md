@@ -128,4 +128,3 @@ Local runs do not automatically update Cypress Cloud. Keep Record Keys private a
 
 Start the portal with the root `server.js`. `app.js` and `cypress/e2e/server.js` contain earlier implementations and are not the current application entry point.
 
-m/evershopcommerce/evershop). NexCorp HR Portal is a separate academic project.
